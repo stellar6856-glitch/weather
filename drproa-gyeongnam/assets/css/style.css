@@ -317,7 +317,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* 모바일: TYPE 열을 숨겨 표를 화면 폭에 맞춤 */
 @media (max-width:639px){
   .price-table{min-width:0;font-size:.78rem}
-  .price-table .t-type{display:none}
+  .price-table .t-type,
+  .price-table thead th:nth-child(2),
+  .price-table tbody td:nth-child(2){display:none}
   .price-table thead th,.price-table tbody th,.price-table tbody td{padding:12px 8px}
   .price-table thead th:first-child,.price-table tbody th{padding-left:12px;white-space:normal}
   .price-table tbody th{font-size:.78rem}
