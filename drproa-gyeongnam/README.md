@@ -3,7 +3,8 @@
 콘크리트 바닥 폴리싱 · 세라믹 · 에폭시 전문 **닥터프로아 경남지사**(경남지사장 강회숙) 홍보·영업용
 반응형 원페이지 사이트입니다. 빌드 도구 없이 정적 HTML/CSS/JS로만 동작해 GitHub Pages에 바로 배포됩니다.
 
-- 라이브: https://stellar6856-glitch.github.io/drproa-gyeongnam/
+- 라이브: https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/
+- 브랜드 컬러: 딥 에코 그린 `#2E7D32` · 라임 그린 `#8DB62B`/`#A4C639` · 콘크리트 그레이 `#F4F5F3`/`#4A4F55`/`#1F2421` (본사 Dr.Floor·Dr.crete 샘플북 톤)
 - 구성: 히어로 / 40년 생애주기 원가 비교 / 핵심 경쟁력 4 / 5대 공법·기준 단가 / 시공 사례·샘플 갤러리 / 지사장 소개 / 견적 문의
 
 ## 수정 가이드
