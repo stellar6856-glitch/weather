@@ -223,6 +223,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- Section basics ---------- */
 .section{padding:64px 0;position:relative}
+section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 .section-cream{background:var(--concrete)}
 .section-dark{background:var(--ink);color:#fff}
 .section-dark p{color:#B4BEB0}
