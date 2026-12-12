@@ -731,6 +731,12 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
   .footer-brand p,.footer-col p{font-size:.82rem}
 }
 
+@media (min-width:960px) and (max-width:1199px){
+  /* 메뉴가 7개(비용 계산기 포함)라 960~1199px에서는 간격·로고를 조금 줄여 한 줄 유지 */
+  .nav{gap:14px}
+  .brand-logo{height:60px}
+}
+
 @media (min-width:1200px){
   .hero h1{font-size:3.4rem}
   .gallery{gap:16px}
