@@ -659,7 +659,7 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 
   .burger{display:none}
   .nav{
-    display:flex;align-items:center;gap:26px;
+    display:flex;align-items:center;gap:18px;
     margin-right:22px;
   }
   .nav a{
@@ -734,4 +734,5 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 @media (min-width:1200px){
   .hero h1{font-size:3.4rem}
   .gallery{gap:16px}
+  .nav{gap:26px}
 }
