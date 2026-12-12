@@ -545,7 +545,7 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 /* ---------- Footer ---------- */
 .site-footer{background:#141A15;color:#93A092;padding:44px 0 100px;font-size:.8rem;line-height:1.7}
 .footer-inner{display:grid;gap:26px}
-.footer-logo{display:block;height:34px;width:auto;margin-bottom:12px} /* 교체 시 assets/img/logo-drfloor.png */
+.footer-logo{display:block;height:50px;width:auto;margin-bottom:14px} /* 교체 시 assets/img/logo-drfloor.png */
 .footer-brand > span{display:block;font-size:.74rem;color:var(--lime-lt);font-weight:700;letter-spacing:.04em;margin-bottom:10px}
 .footer-brand p{margin:0;font-size:.78rem;color:#83907F}
 .footer-col h4{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#6C7A68;margin-bottom:6px;font-weight:800}
