@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  var TEL = '010-9315-6856';
-  var EMAIL = 'stellar6856@gmail.com';
+  var TEL = '031-798-5007';
+  var EMAIL = 'hkdrfloor@gmail.com';
 
   /* ---------- Header solid on scroll ---------- */
   var header = document.getElementById('siteHeader');
@@ -39,7 +39,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   var revealTargets = document.querySelectorAll(
-    '.section-head, .compare, .compare-note, .core-card, .split, .table-wrap, .price-table, .table-unit, .sub-head, .rec, .gallery, .about-grid, .contact-grid'
+    '.section-head, .compare, .compare-note, .core-card, .split, .table-wrap, .price-table, .table-unit, .sub-head, .rec, .gallery, .cert-grid, .cert-note, .contact-grid'
   );
   revealTargets.forEach(function (el) { el.classList.add('reveal'); });
 
@@ -92,7 +92,7 @@
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
-  document.querySelectorAll('.g-item').forEach(function (btn) {
+  document.querySelectorAll('.g-item, .cert-shot').forEach(function (btn) {
     btn.addEventListener('click', function () { openLightbox(btn); });
   });
   lbClose.addEventListener('click', closeLightbox);
@@ -172,7 +172,7 @@
 
   copyBtn.addEventListener('click', function () {
     var text = buildBody();
-    function done() { showToast('문의 내용을 복사했습니다. 문자(' + TEL + ')로 붙여넣어 보내주세요.'); }
+    function done() { showToast('문의 내용을 복사했습니다. 본사(' + TEL + ')로 붙여넣어 보내주세요.'); }
     function fail() { showToast('복사가 되지 않았습니다. 내용을 직접 선택해 주세요.'); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
@@ -212,6 +212,14 @@
     bars.forEach(function (b) { barIO.observe(b); });
   } else {
     bars.forEach(function (b) { b.style.width = b.dataset.target; });
+  }
+
+  /* ---------- Kakao channel (준비 중) ---------- */
+  var kakaoBtn = document.getElementById('kakaoBtn');
+  if (kakaoBtn) {
+    kakaoBtn.addEventListener('click', function () {
+      showToast('카카오톡 1:1 상담 채널을 준비 중입니다. 온라인 견적 문의를 이용해 주세요.');
+    });
   }
 
   /* ---------- Year ---------- */
