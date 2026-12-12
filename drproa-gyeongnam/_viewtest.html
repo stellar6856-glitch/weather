@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뷰포트 점검 (임시)</title>
+<style>
+  body{font:13px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#222;color:#eee}
+  h2{font-size:14px;margin:24px 0 6px}
+  .box{margin:0 0 28px}
+  .meta{font-family:ui-monospace,monospace;font-size:12px;color:#9fe38a;white-space:pre-wrap;margin:4px 0}
+  iframe{display:block;border:2px solid #555;background:#fff}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const cases = [
+  {name:'main-390', src:'./', w:390, h:1400},
+  {name:'main-768', src:'./', w:768, h:1200},
+  {name:'main-960', src:'./', w:960, h:900},
+  {name:'main-1024', src:'./', w:1024, h:900},
+  {name:'main-1280', src:'./', w:1280, h:900},
+  {name:'calc-390', src:'calculator/', w:390, h:1400},
+  {name:'calc-1280', src:'calculator/', w:1280, h:1200}
+];
+const out = document.getElementById('out');
+cases.forEach(c => {
+  const h2 = document.createElement('h2');
+  h2.textContent = c.name + '  (' + c.w + 'px)';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.id = 'meta-' + c.name;
+  meta.textContent = 'loading…';
+  const f = document.createElement('iframe');
+  f.src = c.src;
+  f.width = c.w;
+  f.height = c.h;
+  f.loading = 'eager';
+  f.id = 'f-' + c.name;
+  f.addEventListener('load', () => {
+    setTimeout(() => {
+      try {
+        const d = f.contentDocument, w = f.contentWindow;
+        const nav = [...d.querySelectorAll('header nav a, nav a')].filter(a => a.offsetParent !== null);
+        const tops = nav.map(a => Math.round(a.getBoundingClientRect().top));
+        const wrapped = new Set(tops).size > 1;
+        const hdr = d.querySelector('.site-header, header');
+        const hdrH = hdr ? Math.round(hdr.getBoundingClientRect().height) : null;
+        const overX = d.documentElement.scrollWidth - d.documentElement.clientWidth;
+        meta.textContent = 'innerWidth=' + w.innerWidth + '  docScrollX=' + overX
+          + '  headerH=' + hdrH + '  navLines=' + new Set(tops).size + (wrapped ? '  ⚠ WRAP' : '')
+          + '  visibleNavTops=' + JSON.stringify(tops)
+          + '  imgs=' + [...d.images].filter(i => !i.complete || i.naturalWidth === 0).length;
+      } catch (e) { meta.textContent = 'read error: ' + e.message; }
+    }, 2500);
+  });
+  const box = document.createElement('div');
+  box.className = 'box';
+  box.append(h2, meta, f);
+  out.append(box);
+});
+</script>
+</body>
+</html>
