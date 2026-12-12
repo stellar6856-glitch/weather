@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .header-inner{display:flex;align-items:center;gap:10px;height:100%}
 .brand{display:flex;align-items:center;gap:9px;color:#fff;margin-right:auto;min-width:0}
 /* 공식 조합형 로고 (Dr.Floor 배지 + 닥터프로아 국문 워드마크) — 투명 PNG */
-.brand-logo{display:block;height:46px;width:auto;flex:0 0 auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.28))}
+.brand-logo{display:block;height:50px;width:auto;flex:0 0 auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.28))}
 .brand-sep{width:1px;height:24px;flex:0 0 auto;background:rgba(155,197,61,.42)}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-text strong{font-size:.8rem;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .header-cta:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(125,191,46,.36);background:linear-gradient(160deg,var(--lime-br),var(--lime-lt))}
 .header-cta--bar{display:none}
-@media (min-width:640px){.header-cta--bar{display:inline-flex;font-size:.82rem;padding:10px 16px}}
+@media (min-width:640px) and (max-width:959px){.header-cta--bar{display:inline-flex;font-size:.82rem;padding:10px 16px}}
 
 .burger{
   width:40px;height:40px;border:0;background:transparent;
@@ -672,7 +672,7 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
   }
   .nav .header-cta::after{display:none}
   .brand{gap:11px}
-  .brand-logo{height:62px}
+  .brand-logo{height:68px}
   .brand-sep{height:28px}
   .brand-text strong{font-size:.88rem}
   .brand-text span{font-size:.56rem}
