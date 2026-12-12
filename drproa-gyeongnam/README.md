@@ -6,7 +6,7 @@
 - 라이브: https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/
 - 브랜드 컬러: 로고 실측 그린 `#3BA730` · 라임 그린 `#7DBF2E`/`#9BC53D` · 스월 블루 `#01749B`(보조) · 콘크리트 그레이 `#F4F5F3`/`#4A4F55`/`#1F2421`
   - 흰 배경 위 작은 글씨·라벨은 `#226E1B`, 버튼·그라데이션은 `#2A8721`~`#226E1B` (WCAG AA 대비 확보)
-- 구성: 히어로 / 40년 생애주기 원가 비교 / 핵심 경쟁력 4 / 5대 공법·기준 단가 / 시공 사례·샘플 갤러리 / **특허·면허·기술인증** / 온라인 견적 문의
+- 구성: 히어로 / 40년 생애주기 원가 비교 / **40년 비용 절감 계산기(서브페이지)** / 핵심 경쟁력 4 / 5대 공법·기준 단가 / 시공 사례·샘플 갤러리 / **특허·면허·기술인증** / 온라인 견적 문의
 
 ## 2차 개편에서 바뀐 점
 
@@ -14,6 +14,13 @@
 2. **연락처**: 개인 휴대폰·개인 메일을 페이지 전체에서 제거. 헤더 전화 버튼 → `온라인 견적 문의` CTA, 문의는 본사 공식 메일 `hkdrfloor@gmail.com`, 전화 상담은 본사 대표번호 `031-798-5007`로 안내
 3. **지사장 소개 → 특허·인증 섹션**: 한국 특허(제10-1631228호) · 미국 특허(US 10,369,805 B2) · 친환경 HB 최우수 인증 · ISO 9001:2015 4종을 카드로 배치하고 클릭 시 라이트박스 확대
 4. **본사 링크**: 본사 홈페이지 `http://www.drfloor.net` · 자재 쇼핑몰 `http://drfloor.net/80` (새 창)
+
+## 40년 비용 절감 계산기 (서브페이지)
+
+- 라이브: https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/calculator/
+- 원본: `calculator/index.html` (Tailwind CDN + Chart.js CDN 단일 파일, 빌드 불필요)
+- 메인 연결: 상단 메뉴 `비용 계산기` · `#why` 40년 비용 비교의 `우리 현장 40년 절감액 직접 계산해 보기` 버튼
+- 계산기 → 메인 복귀: 헤더·푸터의 `홈페이지로 돌아가기` (`../`), `무료 방문 진단 · 온라인 견적 문의` (`../#contact`)
 
 ## 수정 가이드
 
@@ -29,12 +36,15 @@
 | 상담 지역 목록 | `<ul class="chips">` 안의 `<li>` |
 | 사진 교체·추가 | `assets/img/` 에 넣고 `index.html`의 `<img src>` 경로와 `data-caption` 수정 |
 | 공법·단가 | `#methods` 의 `<table class="price-table">` 값 |
+| 계산기 절감 단가·공법별 단가 | `calculator/index.html` 상단 스크립트의 `SAVINGS_PER_M2` · 공법 단가 데이터 |
+| 계산기 버튼·링크 | `calculator/index.html` 의 `../` · `../#contact` |
 | 본사 표기 | `<footer>` 의 `본사 · 공장` 블록 |
 
 ## 파일 구조
 
 ```
 index.html
+calculator/index.html   (40년 비용 절감 계산기 서브페이지)
 assets/css/style.css
 assets/js/main.js
 assets/img/*.jpg   (시연용으로 최적화한 현장·샘플 사진)

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(주)닥터프로아 Dr.Floor 경남지사 | 40년 바닥 시공 비용 절감 계산기</title>
+    <meta name="description" content="에폭시 3mm와 P-Crete 콘크리트 폴리싱의 40년 생애주기 비용을 현장 유형·면적만으로 비교 계산. 현대건설 Tech Expo 발표 기준 ㎡당 23,000원 절감액과 5가지 공법 단가 가이드를 즉시 확인하세요. (닥터프로아 경남지사)">
+    <meta name="keywords" content="바닥시공 비용계산기, 40년 생애주기 비용, 에폭시 대체, 콘크리트폴리싱 단가, 지하주차장 바닥, 물류창고 바닥, 닥터프로아 경남지사">
+    <meta name="theme-color" content="#1A1F1B">
+    <link rel="canonical" href="https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/calculator/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="닥터프로아 경남지사">
+    <meta property="og:title" content="40년 바닥 시공 비용 절감 계산기 | 닥터프로아 경남지사">
+    <meta property="og:description" content="현장 유형과 면적만 입력하면 40년 누적 유지보수 절감액과 맞춤 공법 가이드를 즉시 확인할 수 있습니다.">
+    <meta property="og:image" content="https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/assets/img/hero-mirror.jpg">
+    <meta property="og:locale" content="ko_KR">
+
+    <!-- 파비콘 · 애플 터치 아이콘 (본사 조합형 로고 기준) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Pretendard & Noto Sans KR Web Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#2C5E24',
+                            deep: '#1E3E1B',
+                            dark: '#1A1F1B',
+                            mid: '#3D7A2C',
+                            leaf: '#4D9A2A',
+                            leafHover: '#3F8121',
+                            soft: '#F1F5EA',
+                            row: '#ECF2E2',
+                        },
+                        limebrand: {
+                            DEFAULT: '#A4CE3A',
+                            bright: '#9ED12E',
+                            accent: '#A8D638',
+                            border: '#8CC63F',
+                        },
+                        concrete: {
+                            bg: '#F5F6F2',
+                            border: '#E2E6DC',
+                            muted: '#EAECE6',
+                            text: '#1A1F1B',
+                            sub: '#545E55',
+                        },
+                        warmred: {
+                            DEFAULT: '#C84B4B',
+                            soft: '#FDF2F2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F6F2;
+            color: #1A1F1B;
+            -webkit-tap-highlight-color: transparent;
+            letter-spacing: -0.015em;
+        }
+        /* 히어로 다크 콘크리트 + 포레스트 올리브 그라데이션 */
+        .hero-bg {
+            background: linear-gradient(135deg, #1A1F1B 0%, #242E24 55%, #1E281E 100%);
+        }
+        /* 40년 절감액 강조 배너: 딥 포레스트 올리브 그라데이션 */
+        .savings-banner-bg {
+            background: linear-gradient(135deg, #21381F 0%, #2C5226 60%, #23401F 100%);
+        }
+        /* 단가표 헤더: 홈페이지 테이블과 동일한 딥 포레스트 그린 그라데이션 */
+        .table-head-bg {
+            background: linear-gradient(90deg, #1E3E1B 0%, #2E6426 100%);
+        }
+        /* 하단 CONTACT CTA 배너: 홈페이지 CONTACT 섹션과 동일한 딥 포레스트 올리브 */
+        .contact-banner-bg {
+            background: linear-gradient(135deg, #1F301D 0%, #2B4227 55%, #223520 100%);
+        }
+        /* 커스텀 범위 슬라이더 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #DCE2D6;
+            height: 7px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4D9A2A;
+            cursor: pointer;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(30, 62, 27, 0.35);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+            background: #2C5E24;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #4D9A2A;
+            cursor: pointer;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(30, 62, 27, 0.35);
+        }
+        /* 토스트 알림 애니메이션 */
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translate(-50%, 20px); }
+            12% { opacity: 1; transform: translate(-50%, 0); }
+            88% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, 20px); }
+        }
+        .toast-active {
+            animation: slideUpFade 3.2s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-limebrand/30 selection:text-concrete-text overflow-x-hidden">
+
+    <!-- 상단 네비게이션 헤더 (다크 차콜 그린 반투명) -->
+    <nav class="sticky top-0 z-40 border-b border-white/10 backdrop-blur-md" style="background-color: rgba(29, 34, 30, 0.96);">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+            <!-- 본사 국문 조합형 로고 + 경남지사 표기 -->
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="../" class="shrink-0 flex items-center" aria-label="(주)닥터프로아 경남지사 홈페이지로 이동">
+                    <!-- (주)닥터프로아 본사 국문 조합형 로고 -->
+                    <img src="../assets/img/logo-drfloor-ko.png" alt="닥터프로아 Dr.Floor" width="480" height="289" class="h-10 sm:h-11 w-auto" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,.28))">
+                </a>
+
+                <span class="h-7 w-px bg-white/20 shrink-0"></span>
+
+                <div class="flex flex-col leading-tight truncate">
+                    <span class="text-sm sm:text-base font-extrabold text-white tracking-tight">경남지사</span>
+                    <span class="text-[10px] sm:text-[11px] font-bold text-limebrand tracking-wider">GYEONGNAM BRANCH</span>
+                </div>
+            </div>
+
+            <!-- 우측 네비게이션 & 홈페이지 돌아가기 버튼 -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="../"
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-leaf hover:bg-forest-leafHover text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>홈페이지<span class="hidden sm:inline">로 돌아가기</span></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 헤더 섹션 (다크 콘크리트 차콜 + 포레스트 올리브 그라데이션) -->
+    <header class="hero-bg text-white pt-10 pb-16 px-4 sm:px-6 relative overflow-hidden">
+        <!-- 은은한 건축 그리드 텍스처 -->
+        <div class="absolute inset-0 opacity-[0.06] pointer-events-none"
+             style="background-image: linear-gradient(#FFFFFF 1px, transparent 1px), linear-gradient(90deg, #FFFFFF 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="absolute right-0 bottom-0 w-80 h-80 rounded-full blur-3xl -mr-16 -mb-24 pointer-events-none" style="background: rgba(164, 206, 58, 0.12);"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-limebrand/30 text-[#A8D438] text-xs font-bold mb-4 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-[#A8D438]"></span>
+                <span>현대건설 Tech Expo 발표 기준 · 40년 생애주기 비용 시뮬레이션</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-3 text-white">
+                에폭시 vs 불연 폴리싱<br class="sm:hidden"> <span class="text-limebrand-bright">40년 바닥 시공 비용 절감 계산기</span>
+            </h1>
+            <p class="text-stone-200/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                5~7년마다 반복되는 에폭시 재시공 비용과 화재·분진 걱정을 끝내세요.
+                현장 유형과 면적만 입력하면 <strong class="text-white font-bold">40년 누적 유지보수 절감액</strong>과 맞춤 공법 가이드를 즉시 확인할 수 있습니다.
+            </p>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 -mt-8 pb-20 space-y-6 relative z-20">
+
+        <!-- STEP 1 & STEP 2 입력 카드 -->
+        <section class="bg-white rounded-2xl border border-concrete-border shadow-sm p-5 sm:p-8 space-y-8">
+
+            <!-- STEP 1: 현장 유형 선택 -->
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-forest text-white text-xs font-extrabold tracking-wide">STEP 1</span>
+                        <h2 class="text-base sm:text-lg font-extrabold text-concrete-text">현장 유형을 선택해 주세요</h2>
+                    </div>
+                    <span class="text-xs text-concrete-sub hidden sm:inline">선택한 현장에 맞춰 추천 공법과 핵심 효과가 자동 반영됩니다</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="facility-grid">
+                    <!-- [P] 지하주차장 -->
+                    <button type="button" data-type="P" class="facility-btn text-left p-4 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="badge-alpha w-8 h-8 rounded-lg font-extrabold text-sm flex items-center justify-center">P</span>
+                            <span class="text-[11px] font-bold text-stone-400">PARKING</span>
+                        </div>
+                        <div class="font-extrabold text-base text-concrete-text">지하주차장</div>
+                        <div class="text-xs text-concrete-sub mt-1 leading-relaxed">전기차 화재 대비 완전 불연 · 냄새/분진 민원 제로</div>
+                    </button>
+
+                    <!-- [W] 공장 · 물류창고 -->
+                    <button type="button" data-type="W" class="facility-btn text-left p-4 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="badge-alpha w-8 h-8 rounded-lg font-extrabold text-sm flex items-center justify-center">W</span>
+                            <span class="text-[11px] font-bold text-stone-400">WAREHOUSE</span>
+                        </div>
+                        <div class="font-extrabold text-base text-concrete-text">공장 · 물류창고</div>
+                        <div class="text-xs text-concrete-sub mt-1 leading-relaxed">지게차 하중 고강도(모스 4~6) · 가동 중단 없음</div>
+                    </button>
+
+                    <!-- [S] 학교 · 관공서 -->
+                    <button type="button" data-type="S" class="facility-btn text-left p-4 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="badge-alpha w-8 h-8 rounded-lg font-extrabold text-sm flex items-center justify-center">S</span>
+                            <span class="text-[11px] font-bold text-stone-400">SCHOOL & PUBLIC</span>
+                        </div>
+                        <div class="font-extrabold text-base text-concrete-text">학교 · 관공서</div>
+                        <div class="text-xs text-concrete-sub mt-1 leading-relaxed">HB 최우수 친환경 인증 자재 · 무취·안전 시공</div>
+                    </button>
+
+                    <!-- [C] 상업시설 · 카페 · 전시장 -->
+                    <button type="button" data-type="C" class="facility-btn text-left p-4 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="badge-alpha w-8 h-8 rounded-lg font-extrabold text-sm flex items-center justify-center">C</span>
+                            <span class="text-[11px] font-bold text-stone-400">COMMERCIAL</span>
+                        </div>
+                        <div class="font-extrabold text-base text-concrete-text">상업시설 · 카페 · 전시장</div>
+                        <div class="text-xs text-concrete-sub mt-1 leading-relaxed">컬러·테라조·로봇프린팅 특허 디자인 마감</div>
+                    </button>
+                </div>
+            </div>
+
+            <hr class="border-concrete-border/70">
+
+            <!-- STEP 2: 시공 면적 입력 -->
+            <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-forest text-white text-xs font-extrabold tracking-wide">STEP 2</span>
+                        <h2 class="text-base sm:text-lg font-extrabold text-concrete-text">시공 예상 면적을 입력해 주세요</h2>
+                    </div>
+
+                    <!-- ㎡ / 평 단위 전환 토글 -->
+                    <div class="inline-flex bg-concrete-bg p-1 rounded-xl border border-concrete-border">
+                        <button type="button" id="unit-m2" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-forest text-white shadow-sm">
+                            ㎡ (제곱미터)
+                        </button>
+                        <button type="button" id="unit-py" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-concrete-sub hover:text-concrete-text">
+                            평 (평수)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 숫자 입력창 & 자동 환산 -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 mb-5">
+                    <div class="relative flex-1">
+                        <input type="number" id="area-input" value="3000" min="100" max="50000" step="50"
+                               class="w-full text-2xl sm:text-3xl font-extrabold text-concrete-text bg-concrete-bg border-2 border-concrete-border focus:border-forest-mid focus:bg-white rounded-xl px-4 py-3.5 pr-16 outline-none transition-colors">
+                        <span id="input-unit-label" class="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-concrete-sub">㎡</span>
+                    </div>
+
+                    <div class="bg-forest-soft border border-forest-mid/25 rounded-xl px-4 py-3 sm:min-w-[230px] flex items-center justify-between sm:flex-col sm:items-start sm:justify-center">
+                        <span class="text-xs font-bold text-forest">자동 환산 면적 (1평=3.3058㎡)</span>
+                        <span id="converted-area-text" class="text-base sm:text-lg font-extrabold text-concrete-text mt-0.5">약 907.5 평</span>
+                    </div>
+                </div>
+
+                <!-- 범위 슬라이더 (100㎡ ~ 10,000㎡) -->
+                <div class="mb-4">
+                    <input type="range" id="area-slider" min="100" max="10000" step="100" value="3000" class="w-full">
+                    <div class="flex justify-between text-xs text-stone-400 font-semibold mt-1.5">
+                        <span id="slider-min-label">100 ㎡</span>
+                        <span id="slider-mid-label">5,000 ㎡</span>
+                        <span id="slider-max-label">10,000 ㎡</span>
+                    </div>
+                </div>
+
+                <!-- 빠른 선택 버튼 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-concrete-sub mr-1">빠른 선택:</span>
+                    <button type="button" data-m2="300" class="quick-area-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors">300 ㎡</button>
+                    <button type="button" data-m2="1000" class="quick-area-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors">1,000 ㎡</button>
+                    <button type="button" data-m2="3000" class="quick-area-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors">3,000 ㎡</button>
+                    <button type="button" data-m2="5000" class="quick-area-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors">5,000 ㎡</button>
+                    <button type="button" data-m2="10000" class="quick-area-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors">10,000 ㎡</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: 실시간 40년 생애주기 비용 비교 결과 대시보드 -->
+        <section class="space-y-5">
+
+            <!-- 대형 절감액 강조 배너 (딥 포레스트 올리브 그린 그라데이션) -->
+            <div class="savings-banner-bg rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden border border-limebrand/20">
+                <div class="absolute right-0 top-0 w-72 h-72 rounded-full -mr-20 -mt-20 blur-3xl pointer-events-none" style="background: rgba(168, 214, 56, 0.14);"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-limebrand/40 text-limebrand-accent text-xs font-extrabold">
+                            40년 예상 총 절감액
+                        </span>
+                        <span class="text-xs text-stone-200/90 font-medium">
+                            현대건설 Tech Expo 발표 기준 (㎡당 23,000원 절감)
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 my-2">
+                        <div id="savings-korean-main" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-limebrand-accent">6,900만 원</div>
+                        <div id="savings-exact" class="text-base sm:text-xl font-bold text-white/90">(69,000,000원 절감)</div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-stone-200/95 leading-relaxed mt-3">
+                        선택하신 <strong id="summary-facility-name" class="text-white underline decoration-limebrand underline-offset-4 font-extrabold">지하주차장</strong>
+                        (<span id="summary-area-display" class="font-bold text-white">3,000 ㎡ / 약 907.5 평</span>) 기준,
+                        에폭시 3mm 대비 P-Crete 스탠다드 폴리싱 적용 시 40년간 총 유지보수 비용을 대폭 절감합니다.
+                    </p>
+
+                    <!-- 4대 핵심 효과 요약 칩 -->
+                    <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/15">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(168, 214, 56, 0.35);">
+                            <span>🔥</span> 완전 불연 VOC 0
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(168, 214, 56, 0.35);">
+                            <span>⏱️</span> 재시공 가동중단 0회
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(168, 214, 56, 0.35);">
+                            <span>✨</span> 분진·들뜸 제로
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(168, 214, 56, 0.35);">
+                            <span>🌿</span> HB 최우수 친환경
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 좌우 비교 카드 (에폭시 3mm vs P-Crete 스탠다드 폴리싱) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 에폭시 3mm -->
+                <div class="bg-white rounded-2xl border border-warmred/30 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs font-extrabold text-warmred bg-warmred-soft px-2.5 py-1 rounded-md">기존 공법 (재시공 반복)</span>
+                                <h3 class="text-lg font-extrabold text-concrete-text mt-1.5">에폭시 3mm</h3>
+                            </div>
+                            <span class="text-xs font-bold text-concrete-sub bg-concrete-bg px-3 py-1.5 rounded-lg border border-concrete-border">보증 2년</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-sm border-t border-concrete-border/70 pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-concrete-sub">초기 시공비 <span class="text-xs">(28,000원/㎡)</span></span>
+                                <span id="epoxy-init-cost" class="font-bold text-concrete-text">84,000,000원</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-concrete-sub">유지·재시공 4회 <span class="text-xs">(40,000원/㎡)</span></span>
+                                <span id="epoxy-maint-cost" class="font-bold text-warmred">+ 120,000,000원</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t-2 border-warmred/20 flex justify-between items-baseline">
+                        <span class="text-sm font-bold text-concrete-sub">40년 총 합계 <span class="text-xs font-normal">(68,000원/㎡)</span></span>
+                        <span id="epoxy-total-cost" class="text-xl sm:text-2xl font-extrabold text-warmred">204,000,000원</span>
+                    </div>
+                </div>
+
+                <!-- P-Crete 스탠다드 폴리싱 -->
+                <div class="bg-[#F7FAF2] rounded-2xl border-2 border-forest-mid p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs font-extrabold text-white bg-forest px-2.5 py-1 rounded-md">닥터프로아 추천 공법</span>
+                                <h3 class="text-lg font-extrabold text-concrete-text mt-1.5">P-Crete 스탠다드 폴리싱</h3>
+                            </div>
+                            <span class="text-xs font-bold text-forest bg-white px-3 py-1.5 rounded-lg border border-forest-mid/30">보증 5년</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-sm border-t border-forest-mid/15 pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-concrete-sub">초기 시공비 <span class="text-xs">(25,000원/㎡)</span></span>
+                                <span id="polishing-init-cost" class="font-bold text-concrete-text">75,000,000원</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-concrete-sub">40년 실링 보수 <span class="text-xs">(20,000원/㎡)</span></span>
+                                <span id="polishing-maint-cost" class="font-bold text-forest">+ 60,000,000원</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t-2 border-forest-mid/25 flex justify-between items-baseline">
+                        <span class="text-sm font-bold text-forest">40년 총 합계 <span class="text-xs font-normal">(45,000원/㎡)</span></span>
+                        <span id="polishing-total-cost" class="text-xl sm:text-2xl font-extrabold text-forest">135,000,000원</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 선택한 현장 유형별 맞춤 추천 솔루션 박스 -->
+            <div class="bg-forest-soft rounded-2xl border border-forest-mid/25 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span id="solution-badge" class="w-6 h-6 rounded-md bg-forest text-white text-xs font-extrabold flex items-center justify-center">P</span>
+                        <span id="solution-title" class="text-sm sm:text-base font-extrabold text-concrete-text">지하주차장 맞춤 추천 솔루션</span>
+                    </div>
+                    <p id="solution-point" class="text-xs sm:text-sm text-concrete-sub font-medium">
+                        전기차 화재 대비 완전 불연·무독성 VOC 0, 냄새·분진 민원 제로
+                    </p>
+                </div>
+                <div class="shrink-0 bg-white px-4 py-2.5 rounded-xl border border-forest-mid/20 shadow-xs">
+                    <div class="text-[11px] font-bold text-forest-leaf uppercase">추천 공법</div>
+                    <div id="solution-method" class="text-sm font-extrabold text-forest-deep mt-0.5">스탠다드 폴리싱 · 닥터세라크리트</div>
+                </div>
+            </div>
+
+            <!-- 인터랙티브 40년 누적 비용 추이 차트 (Chart.js) -->
+            <div class="bg-white rounded-2xl border border-concrete-border p-5 sm:p-7 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-concrete-text">40년 누적 유지보수 비용 추이</h3>
+                        <p class="text-xs text-concrete-sub mt-0.5">에폭시 7~8년 주기 계단식 급등 vs P-Crete 스탠다드 폴리싱 완만한 유지선</p>
+                    </div>
+                    <span class="text-xs font-bold text-forest bg-forest-soft border border-forest-mid/20 px-3 py-1 rounded-full">0년 ~ 40년 (5년 단위)</span>
+                </div>
+
+                <div class="w-full h-64 sm:h-80 relative">
+                    <canvas id="costChart"></canvas>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-concrete-border/60 text-[11px] text-concrete-sub">
+                    <span>출처: 현대건설 Tech Expo 발표 기준 (40년 생애주기 · 에폭시 4회 재시공 반영)</span>
+                    <span class="font-bold text-forest">40년 누적 차액: ㎡당 23,000원 절감</span>
+                </div>
+            </div>
+
+            <!-- 5가지 공법 1,000㎡ 기준 단가 가이드 (홈페이지 테이블 스타일 100% 통일) -->
+            <div class="bg-white rounded-2xl border border-concrete-border overflow-hidden shadow-sm">
+                <button type="button" id="toggle-price-table-btn" class="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left hover:bg-concrete-bg/60 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-base sm:text-lg font-extrabold text-concrete-text">
+                                5가지 공법, <span class="text-[#2E6B24]">1,000㎡ 기준 단가 가이드</span>
+                            </h3>
+                            <span class="text-[11px] font-bold text-forest bg-forest-soft border border-forest-mid/20 px-2.5 py-0.5 rounded-full">참고 견적 자동 계산</span>
+                        </div>
+                        <p class="text-xs text-concrete-sub mt-1">입력하신 면적(<strong id="table-area-label" class="text-forest">3,000 ㎡</strong>) 기준 예상 시공비 범위입니다. 현장 바닥 상태와 면적에 따라 맞춤 견적으로 안내해 드립니다.</p>
+                    </div>
+                    <span id="toggle-icon" class="w-8 h-8 rounded-full bg-concrete-bg border border-concrete-border flex items-center justify-center text-concrete-text transition-transform duration-200 rotate-180 shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </span>
+                </button>
+
+                <div id="price-table-content">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="table-head-bg text-white text-xs font-bold">
+                                    <th class="py-3.5 px-4 sm:px-6 text-[#D8ECBC]">TYPE (공법명)</th>
+                                    <th class="py-3.5 px-4 text-right whitespace-nowrap">설계 단가 <span class="font-normal text-[#D8ECBC]">(무근/㎡)</span></th>
+                                    <th class="py-3.5 px-4 text-right whitespace-nowrap">시공 단가 <span class="font-normal text-[#D8ECBC]">(기계미장/㎡)</span></th>
+                                    <th class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">예상 시공비 범위 <span class="font-normal text-[#D8ECBC]">(참고)</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="methods-table-body" class="divide-y divide-concrete-border/70 text-xs sm:text-sm">
+                                <!-- JS 동적 렌더링 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-5 py-3.5 bg-concrete-bg/80 border-t border-concrete-border/70 text-[11px] sm:text-xs text-concrete-sub leading-relaxed">
+                        ※ 1,000㎡ 이상 무근콘크리트·기계미장 기준 참고 단가이며 <strong>부가세(VAT) 별도</strong>입니다. 기존 에폭시 제거 여부, 바닥 평탄도, 면적에 따라 무료 현장 진단 후 최종 견적을 안내해 드립니다.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 하단 안전 상담 CTA 배너 (홈페이지 CONTACT 섹션과 동일한 딥 포레스트 올리브 그린) -->
+        <section class="contact-banner-bg rounded-2xl p-6 sm:p-8 text-white shadow-md space-y-5 border border-limebrand/20">
+            <div>
+                <div class="text-xs font-extrabold text-[#A7D13D] tracking-wider uppercase mb-1.5">— GYEONGNAM BRANCH SAFE CONSULTING</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
+                    현장 <span class="text-[#A7D13D]">무료 방문 진단 & 온라인 견적 문의</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-stone-200/90 mt-1.5 leading-relaxed">
+                    진단 결과를 바로 공유하거나, 경남 전지역(창원·마산·진해·김해·양산·진주 등) 무료 현장 점검을 신청해 보세요.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button type="button" id="copy-report-btn"
+                        class="w-full py-4 px-5 rounded-xl font-bold text-sm sm:text-base text-white flex items-center justify-center gap-2 transition-all active:scale-[0.99] hover:brightness-110"
+                        style="background: rgba(167, 209, 61, 0.12); border: 1px solid rgba(167, 209, 61, 0.45);">
+                    <svg class="w-5 h-5 text-[#A7D13D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    <span>진단 결과 카톡/문자용 텍스트 복사</span>
+                </button>
+
+                <a href="../#contact"
+                        class="w-full py-4 px-5 rounded-xl bg-forest-leaf hover:bg-forest-leafHover text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>무료 방문 진단 · 온라인 견적 문의</span>
+                </a>
+            </div>
+
+            <!-- 계산 결과를 담아 본사로 바로 보내기 (기존 견적 폼) -->
+            <div class="pt-1 text-center">
+                <button type="button" id="open-modal-btn"
+                        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C8E38A] hover:text-white border-b border-[#C8E38A]/40 hover:border-white pb-0.5 transition-colors">
+                    <span>계산 결과를 담아 본사 메일로 바로 보내기</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 공식 푸터 (다크 차콜 #1A1F1B) -->
+    <footer class="bg-forest-dark text-stone-300 border-t border-white/10 py-10 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <!-- 푸터용 본사 국문 조합형 로고 -->
+                <img src="../assets/img/logo-drfloor-ko.png" alt="닥터프로아 Dr.Floor" width="480" height="289" loading="lazy" class="h-11 w-auto shrink-0">
+
+                <div class="text-xs text-stone-400 space-y-1 leading-relaxed">
+                    <div class="font-extrabold text-white text-sm">(주)닥터프로아 경남지사 &nbsp;<span class="text-limebrand font-bold text-xs">경남지사장 강회숙</span></div>
+                    <div>본사: 경기 광주시 도척면 방등길 46번길 18</div>
+                    <div>
+                        TEL <a href="tel:031-798-5007" class="font-bold text-white hover:text-limebrand transition-colors">031-798-5007</a>
+                        &nbsp;|&nbsp; FAX 070-7500-0712
+                        &nbsp;|&nbsp; E-mail <a href="mailto:hkdrfloor@gmail.com" class="font-bold text-white hover:text-limebrand transition-colors">hkdrfloor@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+                <a href="../"
+                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-forest-leaf text-white font-bold border border-white/15 transition-colors">
+                    <span>경남지사 홈페이지로 돌아가기</span>
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 무료 방문 진단 · 온라인 견적 문의 모달 (상단 4px 라임 그린 보더) -->
+    <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative border border-concrete-border border-t-4 border-t-[#8CC63F] my-auto">
+            <button type="button" id="close-modal-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-concrete-bg hover:bg-concrete-muted flex items-center justify-center text-concrete-text font-bold transition-colors">✕</button>
+
+            <div class="inline-block px-2.5 py-1 rounded-md bg-forest-soft text-forest text-xs font-extrabold mb-2">경남지사 안전 온라인 접수</div>
+            <h3 class="text-xl font-extrabold text-concrete-text">온라인 견적 문의</h3>
+            <p class="text-xs sm:text-sm text-concrete-sub mt-1 mb-4">
+                아래 내용을 적고 본사로 보내시면 본사 공식 메일(hkdrfloor@gmail.com)로 접수됩니다.
+            </p>
+
+            <!-- 자동 반영된 계산 요약 -->
+            <div class="bg-forest-soft/80 rounded-xl p-3.5 border border-forest-mid/20 mb-4 space-y-1 text-xs sm:text-sm">
+                <div class="flex justify-between">
+                    <span class="text-concrete-sub">현장 유형</span>
+                    <span id="modal-facility" class="font-bold text-concrete-text">지하주차장</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-concrete-sub">시공 면적</span>
+                    <span id="modal-area" class="font-bold text-concrete-text">3,000 ㎡ (약 907.5 평)</span>
+                </div>
+                <div class="flex justify-between pt-1.5 border-t border-forest-mid/15">
+                    <span class="text-forest font-bold">40년 예상 절감액</span>
+                    <span id="modal-savings" class="font-extrabold text-forest">6,900만 원</span>
+                </div>
+            </div>
+
+            <!-- 입력 폼 -->
+            <form id="consult-form" class="space-y-3">
+                <div>
+                    <label for="req-region" class="block text-xs font-bold text-concrete-text mb-1">현장 지역 (경남 시/군)</label>
+                    <select id="req-region" class="w-full rounded-xl bg-concrete-bg border border-concrete-border px-3.5 py-2.5 text-sm font-semibold text-concrete-text focus:border-forest-mid focus:bg-white outline-none">
+                        <option value="창원">창원</option>
+                        <option value="마산">마산</option>
+                        <option value="진해">진해</option>
+                        <option value="김해">김해</option>
+                        <option value="양산">양산</option>
+                        <option value="진주">진주</option>
+                        <option value="사천">사천</option>
+                        <option value="거제">거제</option>
+                        <option value="통영">통영</option>
+                        <option value="경남 전지역">경남 전지역 (기타)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="req-contact" class="block text-xs font-bold text-concrete-text mb-1">성함 · 연락처</label>
+                    <input type="text" id="req-contact" placeholder="예: 홍길동 / 010-0000-0000"
+                           class="w-full rounded-xl bg-concrete-bg border border-concrete-border px-3.5 py-2.5 text-sm text-concrete-text focus:border-forest-mid focus:bg-white outline-none">
+                </div>
+
+                <div>
+                    <label for="req-note" class="block text-xs font-bold text-concrete-text mb-1">문의 내용 (선택)</label>
+                    <textarea id="req-note" rows="2" placeholder="예: 기존 에폭시 들뜸 보수, 입대의 비교 자료 요청 등"
+                              class="w-full rounded-xl bg-concrete-bg border border-concrete-border px-3.5 py-2.5 text-sm text-concrete-text focus:border-forest-mid focus:bg-white outline-none resize-none"></textarea>
+                </div>
+
+                <!-- 카카오톡 1:1 상담 안내 카드 (홈페이지 스타일 통일) -->
+                <button type="button" id="kakao-channel-btn"
+                        class="w-full text-left p-3.5 rounded-xl bg-concrete-bg hover:bg-forest-soft border border-dashed border-concrete-border transition-colors flex items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-concrete-text">카카오톡 1:1 상담</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#A7D13D] text-[#1D2B1B]">준비 중</span>
+                        </div>
+                        <p class="text-[11px] text-concrete-sub mt-0.5">채널 개설 후 이곳에서 바로 상담할 수 있습니다.</p>
+                    </div>
+                    <span class="text-concrete-sub text-xs font-bold">→</span>
+                </button>
+
+                <!-- 액션 버튼 그룹 -->
+                <div class="pt-2 space-y-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" id="send-email-btn"
+                                class="w-full py-3 px-3 rounded-xl bg-forest-leaf hover:bg-forest-leafHover text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                            <span>✉️</span>
+                            <span>본사로 견적 문의 보내기</span>
+                        </button>
+                        <button type="submit"
+                                class="w-full py-3 px-3 rounded-xl bg-forest hover:bg-forest-deep text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5">
+                            <span>📋</span>
+                            <span>문의 내용 복사</span>
+                        </button>
+                    </div>
+
+                    <a href="tel:031-798-5007"
+                       class="w-full py-2.5 px-3 rounded-xl bg-concrete-bg hover:bg-concrete-muted text-concrete-text font-bold text-xs sm:text-sm border border-concrete-border transition-colors flex items-center justify-center gap-1.5">
+                        <span>📞</span>
+                        <span>전화 상담이 필요하시면 본사 대표번호 031-798-5007</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-forest-dark text-white px-5 py-3 rounded-full shadow-2xl border border-limebrand/50 text-xs sm:text-sm font-semibold items-center gap-2 whitespace-nowrap">
+        <span class="text-limebrand font-extrabold">✔</span>
+        <span id="toast-message">복사가 완료되었습니다.</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 설정 및 기준 데이터 (현대건설 Tech Expo 발표 기준)
+        // ==========================================
+        // 향후 카카오톡 비즈니스 채널 개설 시 아래 URL만 입력하면 즉시 연결됩니다.
+        const KAKAO_CHANNEL_URL = '';
+
+        const PYEONG_RATIO = 3.305785;
+        const EPOXY_INIT_PER_M2 = 28000;      // 에폭시 3mm 초기 시공
+        const EPOXY_MAINT_PER_M2 = 40000;     // 에폭시 40년 유지·재시공(4회)
+        const EPOXY_TOTAL_PER_M2 = 68000;     // 에폭시 40년 총 합계
+
+        const POLISH_INIT_PER_M2 = 25000;     // P-Crete 스탠다드 초기 시공
+        const POLISH_MAINT_PER_M2 = 20000;    // P-Crete 40년 실링 보수
+        const POLISH_TOTAL_PER_M2 = 45000;    // P-Crete 40년 총 합계
+
+        const SAVINGS_PER_M2 = 23000;         // 40년 ㎡당 절감액
+
+        const FACILITY_DATA = {
+            P: {
+                code: 'P',
+                name: '지하주차장',
+                method: '스탠다드 폴리싱 · 닥터세라크리트',
+                point: '전기차 화재 대비 완전 불연·무독성 VOC 0, 냄새·분진 민원 제로'
+            },
+            W: {
+                code: 'W',
+                name: '공장 · 물류창고',
+                method: '하드닝 · 베이직 · 스탠다드',
+                point: '지게차 하중 고강도 모스경도 4~6, 가동 중단 없음'
+            },
+            S: {
+                code: 'S',
+                name: '학교 · 관공서',
+                method: '베이직 · 스탠다드 폴리싱',
+                point: 'HB 최우수 친환경 인증 자재, 무취·안전'
+            },
+            C: {
+                code: 'C',
+                name: '상업시설 · 카페 · 전시장',
+                method: '뷰티 · 컬러 폴리싱',
+                point: '컬러·테라조·로봇프린팅 특허 디자인 마감'
+            }
+        };
+
+        // 5대 공법 1,000㎡ 기준 단가 가이드 (설계: 무근콘크리트 / 시공: 기계미장)
+        const METHODS_GUIDE = [
+            { name: '하드닝', en: 'Hardening', plainPrice: 12000, trowelPrice: 8000, recommended: false },
+            { name: '베이직 폴리싱', en: 'Basic Polishing', plainPrice: 25000, trowelPrice: 15000, recommended: false },
+            { name: '스탠다드 폴리싱', en: 'Standard Polishing', plainPrice: 35000, trowelPrice: 25000, recommended: true },
+            { name: '닥터세라크리트', en: 'Dr Ceracrete', plainPrice: 35000, trowelPrice: 25000, recommended: false },
+            { name: '뷰티 폴리싱', en: 'Beauty Polishing', plainPrice: 45000, trowelPrice: 32000, recommended: false }
+        ];
+
+        let state = {
+            facility: 'P',
+            unit: 'm2',
+            areaM2: 3000
+        };
+
+        let costChartInstance = null;
+
+        // DOM 요소 참조
+        const facilityBtns = document.querySelectorAll('.facility-btn');
+        const unitM2Btn = document.getElementById('unit-m2');
+        const unitPyBtn = document.getElementById('unit-py');
+        const areaInput = document.getElementById('area-input');
+        const inputUnitLabel = document.getElementById('input-unit-label');
+        const convertedAreaText = document.getElementById('converted-area-text');
+        const areaSlider = document.getElementById('area-slider');
+        const sliderMinLabel = document.getElementById('slider-min-label');
+        const sliderMidLabel = document.getElementById('slider-mid-label');
+        const sliderMaxLabel = document.getElementById('slider-max-label');
+        const quickAreaBtns = document.querySelectorAll('.quick-area-btn');
+
+        const consultModal = document.getElementById('consult-modal');
+        const toastEl = document.getElementById('toast');
+        const toastMessageEl = document.getElementById('toast-message');
+
+        // ==========================================
+        // 2. 숫자 및 금액 포맷 유틸리티
+        // ==========================================
+        function formatNumber(num) {
+            return Math.round(num).toLocaleString('ko-KR');
+        }
+
+        function formatKoreanManWon(amount) {
+            if (amount >= 100000000) {
+                const eok = Math.floor(amount / 100000000);
+                const man = Math.round((amount % 100000000) / 10000);
+                return man > 0 ? `${eok}억 ${formatNumber(man)}만 원` : `${eok}억 원`;
+            } else {
+                const man = Math.round(amount / 10000);
+                return `${formatNumber(man)}만 원`;
+            }
+        }
+
+        // ==========================================
+        // 3. UI 및 계산 업데이트
+        // ==========================================
+        function updateFacilityUI() {
+            facilityBtns.forEach(btn => {
+                const isSelected = btn.dataset.type === state.facility;
+                const badge = btn.querySelector('.badge-alpha');
+                if (isSelected) {
+                    btn.classList.add('border-forest-mid', 'bg-forest-soft', 'shadow-sm');
+                    btn.classList.remove('border-concrete-border', 'bg-white', 'hover:border-forest-mid/50');
+                    badge.classList.add('bg-forest', 'text-white');
+                    badge.classList.remove('bg-concrete-muted', 'text-[#3A423A]');
+                } else {
+                    btn.classList.remove('border-forest-mid', 'bg-forest-soft', 'shadow-sm');
+                    btn.classList.add('border-concrete-border', 'bg-white', 'hover:border-forest-mid/50');
+                    badge.classList.remove('bg-forest', 'text-white');
+                    badge.classList.add('bg-concrete-muted', 'text-[#3A423A]');
+                }
+            });
+
+            const info = FACILITY_DATA[state.facility];
+            document.getElementById('summary-facility-name').textContent = info.name;
+            document.getElementById('solution-badge').textContent = info.code;
+            document.getElementById('solution-title').textContent = `${info.name} 맞춤 추천 솔루션`;
+            document.getElementById('solution-point').textContent = info.point;
+            document.getElementById('solution-method').textContent = info.method;
+        }
+
+        function updateQuickButtonsUI() {
+            const currentM2 = Math.round(state.areaM2);
+            quickAreaBtns.forEach(btn => {
+                const btnM2 = parseInt(btn.dataset.m2, 10);
+                if (btnM2 === currentM2) {
+                    btn.classList.add('bg-forest-leaf', 'text-white', 'border-forest-leaf');
+                    btn.classList.remove('bg-concrete-bg', 'text-concrete-text', 'border-concrete-border', 'hover:bg-forest-soft');
+                } else {
+                    btn.classList.remove('bg-forest-leaf', 'text-white', 'border-forest-leaf');
+                    btn.classList.add('bg-concrete-bg', 'text-concrete-text', 'border-concrete-border', 'hover:bg-forest-soft');
+                }
+            });
+        }
+
+        function updateCalculationUI() {
+            const m2 = Math.max(0, state.areaM2);
+            const py = m2 / PYEONG_RATIO;
+
+            const epoxyInit = m2 * EPOXY_INIT_PER_M2;
+            const epoxyMaint = m2 * EPOXY_MAINT_PER_M2;
+            const epoxyTotal = m2 * EPOXY_TOTAL_PER_M2;
+
+            const polishInit = m2 * POLISH_INIT_PER_M2;
+            const polishMaint = m2 * POLISH_MAINT_PER_M2;
+            const polishTotal = m2 * POLISH_TOTAL_PER_M2;
+
+            const savings = m2 * SAVINGS_PER_M2;
+
+            // 면적 환산 표시
+            if (state.unit === 'm2') {
+                convertedAreaText.textContent = `약 ${py.toFixed(1)} 평`;
+                document.getElementById('summary-area-display').textContent = `${formatNumber(m2)} ㎡ / 약 ${py.toFixed(1)} 평`;
+            } else {
+                convertedAreaText.textContent = `약 ${formatNumber(m2)} ㎡`;
+                document.getElementById('summary-area-display').textContent = `${py.toFixed(1)} 평 / 약 ${formatNumber(m2)} ㎡`;
+            }
+
+            // 대형 절감액 배너
+            document.getElementById('savings-korean-main').textContent = formatKoreanManWon(savings);
+            document.getElementById('savings-exact').textContent = `(${formatNumber(savings)}원 절감)`;
+
+            // 좌우 비교 카드
+            document.getElementById('epoxy-init-cost').textContent = `${formatNumber(epoxyInit)}원`;
+            document.getElementById('epoxy-maint-cost').textContent = `+ ${formatNumber(epoxyMaint)}원`;
+            document.getElementById('epoxy-total-cost').textContent = `${formatNumber(epoxyTotal)}원`;
+
+            document.getElementById('polishing-init-cost').textContent = `${formatNumber(polishInit)}원`;
+            document.getElementById('polishing-maint-cost').textContent = `+ ${formatNumber(polishMaint)}원`;
+            document.getElementById('polishing-total-cost').textContent = `${formatNumber(polishTotal)}원`;
+
+            // 5대 공법 단가 가이드 표 업데이트
+            document.getElementById('table-area-label').textContent = `${formatNumber(m2)} ㎡`;
+            const tbody = document.getElementById('methods-table-body');
+            tbody.innerHTML = METHODS_GUIDE.map(item => {
+                const minEst = m2 * item.trowelPrice;
+                const maxEst = m2 * item.plainPrice;
+                const rowClass = item.recommended ? 'bg-forest-row font-semibold' : 'hover:bg-concrete-bg/60';
+                return `
+                    <tr class="${rowClass} transition-colors">
+                        <td class="py-3.5 px-4 sm:px-6 font-bold text-concrete-text whitespace-nowrap">
+                            <div>
+                                ${item.name}
+                                ${item.recommended ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-forest text-white align-middle">추천</span>' : ''}
+                            </div>
+                            <div class="text-[11px] font-medium text-concrete-sub mt-0.5">${item.en}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-concrete-text whitespace-nowrap">${formatNumber(item.plainPrice)}원</td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-concrete-sub whitespace-nowrap">${formatNumber(item.trowelPrice)}원</td>
+                        <td class="py-3.5 px-4 sm:px-6 text-right font-extrabold text-forest whitespace-nowrap">${formatKoreanManWon(minEst)} ~ ${formatKoreanManWon(maxEst)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // 모달 요약 동기화
+            document.getElementById('modal-facility').textContent = FACILITY_DATA[state.facility].name;
+            document.getElementById('modal-area').textContent = `${formatNumber(m2)} ㎡ (약 ${py.toFixed(1)} 평)`;
+            document.getElementById('modal-savings').textContent = `${formatKoreanManWon(savings)} (${formatNumber(savings)}원)`;
+
+            updateQuickButtonsUI();
+            updateCostChart(m2);
+        }
+
+        function syncInputsFromState() {
+            if (state.unit === 'm2') {
+                areaInput.value = Math.round(state.areaM2);
+                areaSlider.min = 100;
+                areaSlider.max = 10000;
+                areaSlider.step = 100;
+                areaSlider.value = Math.min(10000, Math.max(100, Math.round(state.areaM2)));
+                inputUnitLabel.textContent = '㎡';
+                sliderMinLabel.textContent = '100 ㎡';
+                sliderMidLabel.textContent = '5,000 ㎡';
+                sliderMaxLabel.textContent = '10,000 ㎡';
+            } else {
+                const py = Math.round(state.areaM2 / PYEONG_RATIO);
+                areaInput.value = py;
+                areaSlider.min = 30;
+                areaSlider.max = 3025;
+                areaSlider.step = 10;
+                areaSlider.value = Math.min(3025, Math.max(30, py));
+                inputUnitLabel.textContent = '평';
+                sliderMinLabel.textContent = '30 평';
+                sliderMidLabel.textContent = '1,500 평';
+                sliderMaxLabel.textContent = '3,025 평';
+            }
+        }
+
+        // ==========================================
+        // 4. Chart.js 40년 누적 비용 추이 차트 (5년 단위)
+        // ==========================================
+        function updateCostChart(m2) {
+            const ctx = document.getElementById('costChart').getContext('2d');
+            const years = ['0년', '5년', '10년', '15년', '20년', '25년', '30년', '35년', '40년'];
+            const unitDiv = 10000; // 만 원 단위
+
+            // 에폭시 3mm: 초기 28,000원 -> 7~8년 주기 4회 재시공(각 +10,000원) 계단식 급등 -> 40년 68,000원/㎡
+            const epoxyPerM2  = [28000, 28000, 38000, 38000, 48000, 48000, 58000, 58000, 68000];
+            // P-Crete 스탠다드 폴리싱: 초기 25,000원 -> 완만한 실링 보수 -> 40년 45,000원/㎡
+            const polishPerM2 = [25000, 27500, 30000, 32500, 35000, 37500, 40000, 42500, 45000];
+
+            const epoxyData  = epoxyPerM2.map(v => Math.round((v * m2) / unitDiv));
+            const polishData = polishPerM2.map(v => Math.round((v * m2) / unitDiv));
+
+            if (costChartInstance) {
+                costChartInstance.data.datasets[0].data = epoxyData;
+                costChartInstance.data.datasets[1].data = polishData;
+                costChartInstance.update();
+                return;
+            }
+
+            costChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [
+                        {
+                            label: '에폭시 3mm (4회 재시공)',
+                            data: epoxyData,
+                            borderColor: '#C84B4B',
+                            backgroundColor: 'rgba(200, 75, 75, 0.08)',
+                            borderWidth: 3,
+                            stepped: 'before',
+                            fill: true,
+                            pointBackgroundColor: '#C84B4B',
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'P-Crete 스탠다드 폴리싱',
+                            data: polishData,
+                            borderColor: '#3D7A2C',
+                            backgroundColor: 'rgba(61, 122, 44, 0.12)',
+                            borderWidth: 3.5,
+                            tension: 0.25,
+                            fill: true,
+                            pointBackgroundColor: '#3D7A2C',
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: 'Pretendard, "Noto Sans KR", sans-serif', size: 12, weight: '700' },
+                                color: '#1A1F1B',
+                                usePointStyle: true,
+                                padding: 16
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1A1F1B',
+                            titleFont: { family: 'Pretendard, "Noto Sans KR", sans-serif', size: 13 },
+                            bodyFont: { family: 'Pretendard, "Noto Sans KR", sans-serif', size: 12 },
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: ${formatNumber(context.parsed.y)}만 원`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#ECEFE8' },
+                            ticks: {
+                                font: { family: 'Pretendard, "Noto Sans KR", sans-serif', size: 11 },
+                                color: '#545E55',
+                                callback: function(value) {
+                                    return value >= 10000
+                                        ? `${(value / 10000).toFixed(1)}억`
+                                        : `${formatNumber(value)}만`;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                font: { family: 'Pretendard, "Noto Sans KR", sans-serif', size: 11, weight: '600' },
+                                color: '#1A1F1B'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ==========================================
+        // 5. 클립보드 복사 & 토스트 알림 (iframe 안전 방식)
+        // ==========================================
+        function showToast(msg) {
+            toastMessageEl.textContent = msg;
+            toastEl.classList.remove('hidden', 'toast-active');
+            toastEl.classList.add('flex');
+            void toastEl.offsetWidth;
+            toastEl.classList.add('toast-active');
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function buildReportText(extraInfo = null) {
+            const info = FACILITY_DATA[state.facility];
+            const m2 = Math.round(state.areaM2);
+            const py = (m2 / PYEONG_RATIO).toFixed(1);
+            const savings = Math.round(m2 * SAVINGS_PER_M2);
+
+            const lines = [
+                `[(주)닥터프로아 경남지사 | 40년 바닥 시공 비용 절감 진단서]`,
+                ``,
+                `■ 현장 유형: ${info.name}`,
+                `■ 시공 면적: ${formatNumber(m2)} ㎡ (약 ${py} 평)`,
+                `■ 40년 예상 총 절감액: ${formatKoreanManWon(savings)} (${formatNumber(savings)}원)`,
+                `   - 에폭시 3mm (보증 2년): 68,000원/㎡`,
+                `   - P-Crete 스탠다드 폴리싱 (보증 5년): 45,000원/㎡`,
+                `■ 추천 공법: ${info.method}`,
+                `■ 핵심 효과: ${info.point}`
+            ];
+
+            if (extraInfo) {
+                lines.push(``);
+                lines.push(`[무료 방문 진단 · 온라인 견적 문의]`);
+                lines.push(`- 현장 지역: ${extraInfo.region}`);
+                if (extraInfo.contact) lines.push(`- 성함·연락처: ${extraInfo.contact}`);
+                if (extraInfo.note) lines.push(`- 추가 문의: ${extraInfo.note}`);
+            }
+
+            lines.push(``);
+            lines.push(`※ 기준: 현대건설 Tech Expo 발표 (40년 생애주기 · 4회 재시공 포함)`);
+            lines.push(`※ 경남지사 홈페이지: https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/`);
+
+            return lines.join('\n');
+        }
+
+        // ==========================================
+        // 6. 이벤트 리스너 등록
+        // ==========================================
+        facilityBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.facility = btn.dataset.type;
+                updateFacilityUI();
+                updateCalculationUI();
+            });
+        });
+
+        unitM2Btn.addEventListener('click', () => {
+            if (state.unit === 'm2') return;
+            state.unit = 'm2';
+            unitM2Btn.classList.add('bg-forest', 'text-white', 'shadow-sm', 'font-bold');
+            unitM2Btn.classList.remove('text-concrete-sub', 'font-semibold');
+            unitPyBtn.classList.remove('bg-forest', 'text-white', 'shadow-sm', 'font-bold');
+            unitPyBtn.classList.add('text-concrete-sub', 'font-semibold');
+            syncInputsFromState();
+            updateCalculationUI();
+        });
+
+        unitPyBtn.addEventListener('click', () => {
+            if (state.unit === 'py') return;
+            state.unit = 'py';
+            unitPyBtn.classList.add('bg-forest', 'text-white', 'shadow-sm', 'font-bold');
+            unitPyBtn.classList.remove('text-concrete-sub', 'font-semibold');
+            unitM2Btn.classList.remove('bg-forest', 'text-white', 'shadow-sm', 'font-bold');
+            unitM2Btn.classList.add('text-concrete-sub', 'font-semibold');
+            syncInputsFromState();
+            updateCalculationUI();
+        });
+
+        areaInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            state.areaM2 = state.unit === 'm2' ? val : val * PYEONG_RATIO;
+            areaSlider.value = state.unit === 'm2'
+                ? Math.min(10000, Math.max(100, val))
+                : Math.min(3025, Math.max(30, val));
+            updateCalculationUI();
+        });
+
+        areaSlider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            areaInput.value = val;
+            state.areaM2 = state.unit === 'm2' ? val : val * PYEONG_RATIO;
+            updateCalculationUI();
+        });
+
+        quickAreaBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.areaM2 = parseFloat(btn.dataset.m2);
+                syncInputsFromState();
+                updateCalculationUI();
+            });
+        });
+
+        // 5대 공법 단가표 접기/펼치기
+        const togglePriceBtn = document.getElementById('toggle-price-table-btn');
+        const priceTableContent = document.getElementById('price-table-content');
+        const toggleIcon = document.getElementById('toggle-icon');
+        togglePriceBtn.addEventListener('click', () => {
+            const isHidden = priceTableContent.classList.toggle('hidden');
+            toggleIcon.classList.toggle('rotate-180', !isHidden);
+        });
+
+        // 진단 결과 텍스트 복사
+        document.getElementById('copy-report-btn').addEventListener('click', () => {
+            copyTextToClipboard(
+                buildReportText(),
+                '진단 결과가 복사되었습니다! 카톡/문자에 바로 붙여넣기 하세요.'
+            );
+        });
+
+        // 모달 열기/닫기
+        document.getElementById('open-modal-btn').addEventListener('click', () => {
+            consultModal.classList.remove('hidden');
+            consultModal.classList.add('flex');
+        });
+
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            consultModal.classList.add('hidden');
+            consultModal.classList.remove('flex');
+        });
+
+        consultModal.addEventListener('click', (e) => {
+            if (e.target === consultModal) {
+                consultModal.classList.add('hidden');
+                consultModal.classList.remove('flex');
+            }
+        });
+
+        // 문의 내용 복사 (폼 submit)
+        document.getElementById('consult-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const extraInfo = {
+                region: document.getElementById('req-region').value,
+                contact: document.getElementById('req-contact').value.trim(),
+                note: document.getElementById('req-note').value.trim()
+            };
+            copyTextToClipboard(
+                buildReportText(extraInfo),
+                '문의 내용이 복사되었습니다! 상담창에 붙여넣어 주세요.'
+            );
+            consultModal.classList.add('hidden');
+            consultModal.classList.remove('flex');
+        });
+
+        // 본사 공식 메일(hkdrfloor@gmail.com) 보내기
+        document.getElementById('send-email-btn').addEventListener('click', () => {
+            const extraInfo = {
+                region: document.getElementById('req-region').value,
+                contact: document.getElementById('req-contact').value.trim(),
+                note: document.getElementById('req-note').value.trim()
+            };
+            const subject = encodeURIComponent(`[닥터프로아 경남지사] ${FACILITY_DATA[state.facility].name} 무료 방문 진단·견적 문의 (${extraInfo.region})`);
+            const body = encodeURIComponent(buildReportText(extraInfo));
+            window.location.href = `mailto:hkdrfloor@gmail.com?subject=${subject}&body=${body}`;
+            showToast('메일 앱을 실행합니다. (수신: hkdrfloor@gmail.com)');
+        });
+
+        // 카카오톡 1:1 상담 버튼
+        document.getElementById('kakao-channel-btn').addEventListener('click', () => {
+            if (KAKAO_CHANNEL_URL) {
+                window.open(KAKAO_CHANNEL_URL, '_blank', 'noopener,noreferrer');
+            } else {
+                showToast('카카오톡 채널 준비 중입니다. 메일 또는 본사 대표번호를 이용해 주세요.');
+            }
+        });
+
+        // 초기 실행
+        window.onload = function() {
+            updateFacilityUI();
+            syncInputsFromState();
+            updateCalculationUI();
+        };
+    </script>
+</body>
+</html>

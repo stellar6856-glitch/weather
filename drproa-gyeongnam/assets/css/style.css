@@ -299,6 +299,12 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 }
 .compare-note strong{color:var(--green-dk)}
 
+/* 40년 비용 비교 → 누적 절감액 계산기 바로가기 */
+.compare-cta{margin-top:20px;text-align:center}
+.compare-cta .btn{width:100%}
+.compare-cta .btn svg{flex:0 0 auto}
+.compare-cta-hint{margin:12px 0 0;font-size:.8rem;line-height:1.6;color:#5B6A54}
+
 /* ---------- Core ---------- */
 .core-grid{display:grid;gap:14px;margin-bottom:44px}
 .core-card{
@@ -658,7 +664,7 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
   }
   .nav a{
     font-size:.86rem;font-weight:600;color:rgba(255,255,255,.84);
-    position:relative;padding:6px 0;transition:color .2s;
+    position:relative;padding:6px 0;transition:color .2s;white-space:nowrap;
   }
   .nav a::after{
     content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
@@ -698,6 +704,8 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
   .bar-track{height:40px}
   .compare-total strong{font-size:1.7rem}
   .compare-note{font-size:.98rem;padding:22px 26px;line-height:1.75}
+  .compare-cta{margin-top:26px}
+  .compare-cta .btn{width:auto;padding:16px 32px;font-size:1rem}
 
   .core-grid{grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:64px}
   .core-card{padding:30px 24px}
