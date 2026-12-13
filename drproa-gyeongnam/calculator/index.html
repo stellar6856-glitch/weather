@@ -161,7 +161,15 @@
             </div>
 
             <!-- 우측 네비게이션 & 홈페이지 돌아가기 버튼 -->
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="../diagnosis/"
+                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-limebrand/45 text-[#D8ECBC] hover:text-white hover:bg-white/10 text-xs sm:text-sm font-bold transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path stroke-linecap="round" d="M16.5 16.5L21 21"/>
+                    </svg>
+                    <span>AI 바닥 진단</span>
+                </a>
                 <a href="../"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-leaf hover:bg-forest-leafHover text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4">
@@ -528,6 +536,17 @@
                 </a>
             </div>
 
+            <!-- 바닥 상태부터 먼저 진단하기 (AI 바닥 상태 진단기) -->
+            <a href="../diagnosis/"
+               class="w-full py-3.5 px-5 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+               style="background: rgba(255,255,255,0.06); border: 1px solid rgba(167,209,61,0.4);">
+                <svg class="w-4 h-4 text-[#A7D13D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path stroke-linecap="round" d="M16.5 16.5L21 21"/>
+                </svg>
+                <span>계산 전에 — 사진으로 AI 바닥 상태 진단하기</span>
+            </a>
+
             <!-- 계산 결과를 담아 본사로 바로 보내기 (기존 견적 폼) -->
             <div class="pt-1 text-center">
                 <button type="button" id="open-modal-btn"
@@ -559,6 +578,11 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 text-xs">
+                <a href="../diagnosis/"
+                   class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-limebrand/15 hover:bg-forest-leaf text-white font-bold border border-limebrand/40 transition-colors">
+                    <span>AI 바닥 상태 진단기</span>
+                    <span>→</span>
+                </a>
                 <a href="../"
                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-forest-leaf text-white font-bold border border-white/15 transition-colors">
                     <span>경남지사 홈페이지로 돌아가기</span>

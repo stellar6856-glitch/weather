@@ -22,6 +22,15 @@
 - 메인 연결: 상단 메뉴 `비용 계산기` · `#why` 40년 비용 비교의 `우리 현장 40년 절감액 직접 계산해 보기` 버튼
 - 계산기 → 메인 복귀: 헤더·푸터의 `홈페이지로 돌아가기` (`../`), `무료 방문 진단 · 온라인 견적 문의` (`../#contact`)
 
+## AI 바닥 상태 진단기 (1단계 무료 버전)
+
+- 라이브: https://stellar6856-glitch.github.io/weather/drproa-gyeongnam/diagnosis/
+- 원본: `diagnosis/index.html` + `assets/css/diagnosis.css` + `assets/js/diagnosis.js` (빌드 불필요)
+- 구성: ① 현장 사진 업로드(FileReader, 서버 전송 없음) 또는 예시 사진 3종 → ② 용도·면적(㎡/평)·증상 6가지 체크 → ③ 진단 리포트(원인·추천 공법·기준 단가·개략 예산·작업 일수·텍스트 복사·계산기/견적 연결)
+- 진단 기준 단가: 라이트 35,000 / 스탠다드 45,000 / 프리미엄 55,000 / 세라믹·무기질 55,000~65,000 원/㎡ (부가세 별도, 기존 에폭시 제거 별도). 홈페이지 `#methods`의 1,000㎡ 기준 설계·시공 단가표와는 산정 기준이 다릅니다.
+- 진단 로직: `assets/js/diagnosis.js`의 `PURPOSES`(용도별 가중치) · `SYMPTOMS`(증상별 원인·조치·가중치) · `METHODS`(공법·단가) · `compute()`(위험도·추천·예산·일수). '화재 안전'을 체크하면 세라믹·무기질을 1순위로 고정합니다.
+- 메인 연결: 상단 메뉴 `AI 바닥 진단`, `#diagnosis` 프로모션 섹션, 푸터 / 계산기: 헤더·하단 CTA·푸터
+
 ## 수정 가이드
 
 | 바꾸고 싶은 것 | 위치 |
@@ -38,6 +47,8 @@
 | 공법·단가 | `#methods` 의 `<table class="price-table">` 값 |
 | 계산기 절감 단가·공법별 단가 | `calculator/index.html` 상단 스크립트의 `SAVINGS_PER_M2` · 공법 단가 데이터 |
 | 계산기 버튼·링크 | `calculator/index.html` 의 `../` · `../#contact` |
+| 진단 단가·진단 로직 | `assets/js/diagnosis.js` 의 `METHODS` · `SYMPTOMS` · `PURPOSES` |
+| 진단 페이지 링크 | `diagnosis/index.html` 의 `../` · `../#contact` · `../calculator/` |
 | 본사 표기 | `<footer>` 의 `본사 · 공장` 블록 |
 
 ## 파일 구조
@@ -45,6 +56,9 @@
 ```
 index.html
 calculator/index.html   (40년 비용 절감 계산기 서브페이지)
+diagnosis/index.html    (AI 바닥 상태 진단기 · 1단계 무료 버전)
+assets/css/diagnosis.css
+diagnosis.js 대응 스크립트: assets/js/diagnosis.js
 assets/css/style.css
 assets/js/main.js
 assets/img/*.jpg   (시연용으로 최적화한 현장·샘플 사진)

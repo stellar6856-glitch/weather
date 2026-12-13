@@ -732,13 +732,94 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 }
 
 @media (min-width:960px) and (max-width:1199px){
-  /* 메뉴가 7개(비용 계산기 포함)라 960~1199px에서는 간격·로고를 조금 줄여 한 줄 유지 */
+  /* 메뉴가 8개(AI 바닥 진단 포함)라 960~1199px에서는 간격·로고를 조금 줄여 한 줄 유지 */
   .nav{gap:14px}
   .brand-logo{height:60px}
+}
+
+@media (min-width:960px) and (max-width:1069px){
+  /* 노트북 폭(960~1069px)에서만 더 좁혀 로고 텍스트와 메뉴가 겹치지 않게 */
+  .nav{gap:9px;margin-right:14px}
+  .brand-logo{height:50px}
+  .nav a{font-size:.79rem}
+  .nav .header-cta{font-size:.79rem;padding:9px 13px}
+  .brand-text span{display:none}
 }
 
 @media (min-width:1200px){
   .hero h1{font-size:3.4rem}
   .gallery{gap:16px}
   .nav{gap:26px}
+}
+
+/* =========================================================
+   AI 바닥 상태 진단기 프로모션 (메인 페이지)
+   ========================================================= */
+.nav a.nav-current{color:#fff}
+.nav a.nav-current::after{transform:scaleX(1)}
+.nav.is-open a.nav-current{color:var(--lime-lt)}
+
+.section-diagnosis{
+  padding:52px 0;
+  background:
+    radial-gradient(62% 72% at 92% 0%,rgba(125,191,46,.18),transparent 62%),
+    linear-gradient(180deg,#F7FAF0 0%,#EDF4E0 100%);
+  border-top:1px solid #E3EBD4;
+  border-bottom:1px solid #E3EBD4;
+}
+.diag-promo{display:grid;gap:24px;align-items:center}
+.diag-promo h2{font-size:var(--fs-h2);letter-spacing:-.04em;line-height:1.3;margin-bottom:12px}
+.diag-promo .lead{max-width:40em;color:#4E5A48;margin-bottom:0}
+.diag-promo-list{display:grid;gap:9px;margin:18px 0 22px}
+.diag-promo-list li{position:relative;padding-left:30px;font-size:.84rem;line-height:1.55;color:#3A4238}
+.diag-promo-list li::before{
+  content:"";position:absolute;left:0;top:.18em;width:18px;height:18px;border-radius:6px;
+  background:linear-gradient(160deg,var(--green),var(--green-dk));
+  box-shadow:0 3px 8px rgba(42,135,33,.28);
+}
+.diag-promo-list li::after{
+  content:"";position:absolute;left:5px;top:.52em;width:8px;height:4px;
+  border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);
+}
+.diag-promo-list strong{display:inline-block;margin-right:6px;font-size:.84rem;color:var(--green-dk);font-weight:800}
+.diag-promo-list span{color:#4E5A48}
+.diag-promo .btn{width:100%}
+.diag-promo-note{margin:10px 0 0;font-size:.72rem;color:#5B6A54}
+
+.diag-promo-card{
+  background:#fff;border:1px solid #DCE9C6;border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(31,36,33,.16);max-width:430px;
+}
+.dpc-head{
+  display:flex;align-items:center;gap:9px;padding:11px 14px;
+  background:linear-gradient(150deg,#1B3320,#253D27 55%,#1F2421);color:#fff;
+}
+.dpc-head img{height:24px;width:auto}
+.dpc-head b{display:block;font-size:.78rem;letter-spacing:-.02em;line-height:1.3}
+.dpc-head span{display:block;font-size:.56rem;letter-spacing:.08em;color:var(--lime-lt);font-weight:800;margin-top:1px}
+.dpc-photo{position:relative;background:#111}
+.dpc-photo img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.dpc-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,18,12,.75))}
+.dpc-photo span{position:absolute;left:12px;bottom:8px;z-index:2;font-size:.64rem;color:#E7EFE2;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.6)}
+.dpc-body{padding:12px 14px 14px}
+.dpc-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.dpc-facts li{background:#F6F9F0;border-radius:9px;padding:6px 8px;font-size:.72rem;font-weight:800;color:var(--ink);line-height:1.3}
+.dpc-facts b{display:block;font-size:.56rem;color:var(--gray-500);font-weight:700;margin-bottom:1px}
+.dpc-method{display:flex;align-items:baseline;gap:6px;border:1.5px solid var(--green);background:#F7FBEF;border-radius:11px;padding:8px 10px;flex-wrap:wrap}
+.dpc-method span{font-size:.54rem;font-weight:900;color:#22300F;background:var(--lime-br);border-radius:4px;padding:1px 5px}
+.dpc-method b{font-size:.8rem;letter-spacing:-.02em;color:var(--ink)}
+.dpc-method i{margin-left:auto;font-style:normal;font-size:.76rem;font-weight:900;color:var(--green-dk)}
+.dpc-budget{margin-top:8px;border-radius:11px;background:#1F2421;padding:9px 11px;color:#fff}
+.dpc-budget b{display:block;font-size:.92rem;font-weight:900;letter-spacing:-.03em}
+.dpc-budget span{display:block;font-size:.58rem;color:#A9B5A4;margin-top:2px}
+
+@media (min-width:640px){
+  .section-diagnosis{padding:68px 0}
+  .diag-promo-list{grid-template-columns:1fr}
+  .diag-promo .btn{width:auto}
+}
+@media (min-width:960px){
+  .section-diagnosis{padding:82px 0}
+  .diag-promo{grid-template-columns:1fr 400px;gap:56px}
+  .diag-promo-card{max-width:none}
 }
