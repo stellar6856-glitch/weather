@@ -463,12 +463,23 @@
     return state.unit === 'm2' ? Math.round(state.areaM2) : Math.round(state.areaM2 / PY);
   }
 
+  // 슬라이더는 0~1000 위치를 제곱 곡선으로 면적에 대응시켜, 작은 면적도 세밀하게 조절되게 한다.
+  function toSlider(v) {
+    var r = RANGE[state.unit];
+    var t = Math.max(0, Math.min(1, (v - r.min) / (r.max - r.min)));
+    return Math.round(Math.sqrt(t) * 1000);
+  }
+  function fromSlider(s) {
+    var r = RANGE[state.unit];
+    return Math.round(r.min + (r.max - r.min) * Math.pow(s / 1000, 2));
+  }
+
   function paintRange() {
     var r = RANGE[state.unit];
     var v = Math.min(Math.max(unitValue(), r.min), r.max);
-    range.min = r.min; range.max = r.max; range.step = r.step; range.value = v;
-    var pct = ((v - r.min) / (r.max - r.min)) * 100;
-    range.style.setProperty('--p', pct + '%');
+    var s = toSlider(v);
+    range.min = 0; range.max = 1000; range.step = 1; range.value = s;
+    range.style.setProperty('--p', (s / 10) + '%');
     scaleMin.textContent = nf(r.min) + (state.unit === 'm2' ? '㎡' : '평');
     scaleMax.textContent = nf(r.max) + (state.unit === 'm2' ? '㎡' : '평');
   }
@@ -518,9 +529,9 @@
   unitPy.addEventListener('click', function () { state.unit = 'py'; paintArea(); });
 
   range.addEventListener('input', function () {
-    var v = Number(range.value);
+    var v = fromSlider(Number(range.value));
     state.areaM2 = state.unit === 'm2' ? v : v * PY;
-    range.style.setProperty('--p', ((v - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100 + '%');
+    range.style.setProperty('--p', (Number(range.value) / 10) + '%');
     areaInput.value = v.toLocaleString('ko-KR');
     conv.textContent = state.unit === 'm2'
       ? '약 ' + pyLabel() + ' · 1평 = 3.3058㎡'
