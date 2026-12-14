@@ -823,3 +823,148 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
   .diag-promo{grid-template-columns:1fr 400px;gap:56px}
   .diag-promo-card{max-width:none}
 }
+
+/* =========================================================
+   2026-12-14 — 홈 첫 화면 '40년 바닥 시공 비용 절감 계산기'
+   ========================================================= */
+.hero-calc{min-height:auto;padding:calc(var(--header-h) + 26px) 0 52px;align-items:flex-start}
+.hero-calc .hero-media img{object-position:54% 50%}
+.calc-inner{display:grid;gap:22px;align-items:center}
+.calc-copy{color:#fff;min-width:0}
+.calc-copy h1{font-size:clamp(1.42rem,4.6vw,2.45rem);line-height:1.3;margin-bottom:10px}
+.calc-copy .eyebrow{margin-bottom:12px;font-size:.66rem}
+.calc-copy .hero-sub{font-size:.9rem;line-height:1.7;margin-bottom:0;max-width:32em}
+.calc-copy .hero-facts{margin-top:22px;max-width:520px}
+.calc-copy .hero-facts li{padding:12px 10px}
+.calc-copy .hero-facts strong{font-size:1.05rem}
+.calc-copy .hero-facts span{font-size:.64rem}
+
+/* 계산기 카드 */
+.calc-card{
+  background:#fff;border-radius:20px;color:var(--text);
+  box-shadow:0 26px 60px rgba(9,18,11,.42);
+  border:1px solid rgba(255,255,255,.6);
+  padding:20px 18px 18px;position:relative;overflow:hidden;
+}
+.calc-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:5px;
+  background:linear-gradient(90deg,var(--lime-br),var(--lime),var(--green));
+}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.calc-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.6rem;font-weight:800;letter-spacing:.04em;
+  color:var(--green-dk);background:var(--lime-soft);
+  padding:3px 8px;border-radius:999px;white-space:nowrap;
+}
+.calc-card h2{font-size:1.06rem;letter-spacing:-.03em;margin:0 0 3px;line-height:1.35}
+.calc-card .calc-sub{font-size:.72rem;color:var(--gray-500);margin:0 0 12px;line-height:1.5}
+.calc-label{
+  display:flex;align-items:center;gap:6px;
+  font-size:.72rem;font-weight:800;color:var(--gray-700);margin:0 0 6px;
+}
+.calc-label b{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:17px;height:17px;border-radius:5px;background:var(--ink);color:#fff;
+  font-size:.6rem;letter-spacing:0;
+}
+.calc-types{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:11px}
+.calc-type{
+  border:1.5px solid var(--gray-100);background:#fff;border-radius:10px;
+  padding:8px 9px;text-align:left;font-size:.78rem;font-weight:700;color:var(--gray-500);
+  transition:border-color .18s,background .18s,color .18s,box-shadow .18s;line-height:1.3;
+}
+.calc-type span{display:block;font-size:.6rem;font-weight:600;color:var(--gray-300);letter-spacing:.03em}
+.calc-type:hover{border-color:var(--lime)}
+.calc-type.is-on{
+  border-color:var(--green-2);background:var(--lime-soft);color:var(--green-dk);
+  box-shadow:inset 0 0 0 1px rgba(42,135,33,.18);
+}
+.calc-type.is-on span{color:var(--green-2)}
+.calc-area{display:flex;gap:6px;align-items:stretch;margin-bottom:4px}
+.calc-area input{
+  flex:1 1 auto;min-width:0;border:1.5px solid var(--gray-300);border-radius:10px;
+  padding:10px 12px;font-size:1rem;font-weight:800;color:var(--ink);
+  font-variant-numeric:tabular-nums;background:#fff;
+}
+.calc-area input:focus{outline:none;border-color:var(--green-2);box-shadow:0 0 0 3px rgba(125,191,46,.18)}
+.calc-unit{display:flex;border:1.5px solid var(--gray-300);border-radius:10px;overflow:hidden;flex:0 0 auto}
+.calc-unit button{
+  border:0;background:#fff;padding:0 11px;font-size:.78rem;font-weight:800;color:var(--gray-500);
+  transition:background .18s,color .18s;
+}
+.calc-unit button.is-on{background:var(--ink);color:#fff}
+.calc-hint{font-size:.68rem;color:var(--gray-500);margin:0 0 12px;min-height:1em}
+.calc-hint.is-error{color:#B3261E;font-weight:700}
+.calc-out{
+  background:var(--ink);border-radius:14px;padding:14px 15px;color:#fff;
+}
+.calc-out-label{display:block;font-size:.64rem;font-weight:700;color:var(--lime-lt);letter-spacing:.03em}
+.calc-out-strong{display:block;font-size:1.6rem;font-weight:900;letter-spacing:-.03em;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums;margin-top:2px}
+.calc-out-exact{display:block;font-size:.68rem;color:#A9B4A5;margin-top:1px;font-variant-numeric:tabular-nums}
+.calc-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.calc-compare div{background:rgba(255,255,255,.07);border-radius:9px;padding:7px 9px}
+.calc-compare span{display:block;font-size:.6rem;color:#B4BEB0;font-weight:600}
+.calc-compare b{display:block;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+.calc-compare .is-epoxy b{color:#F0A89A}
+.calc-compare .is-polish b{color:var(--lime-lt)}
+.calc-method{
+  display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+  margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);
+  font-size:.7rem;color:#C5CEC2;
+}
+.calc-method b{color:#fff;font-size:.8rem}
+.calc-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+.calc-actions .btn{padding:11px 12px;font-size:.86rem}
+.calc-actions .calc-shop{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:.76rem;font-weight:800;color:var(--gray-500);
+  border:1.5px dashed var(--gray-300);border-radius:10px;padding:9px 12px;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.calc-actions .calc-shop:hover{border-color:var(--lime);color:var(--green-dk);background:var(--lime-soft)}
+.calc-note{font-size:.62rem;color:var(--gray-500);margin:9px 0 0;line-height:1.5}
+
+@media (min-width:900px){
+  .hero-calc{padding:calc(var(--header-h) + 40px) 0 62px;min-height:92svh;align-items:center}
+  .calc-inner{grid-template-columns:minmax(0,1fr) 448px;gap:38px;align-items:center}
+  .calc-card{padding:22px 22px 20px}
+  .calc-card h2{font-size:1.14rem}
+  .calc-out-strong{font-size:1.85rem}
+}
+@media (max-width:420px){
+  .calc-card{padding:17px 14px 15px}
+  .calc-out-strong{font-size:1.42rem}
+  .calc-type{font-size:.74rem;padding:7px 8px}
+}
+
+/* ---------- 특허·인증 4칸 보완 (2026-12-14) ---------- */
+.cert-tag--book{background:#E7F1F8;color:#0C5A78}
+.cert-shot--wide img{aspect-ratio:3/2.1}
+
+/* ---------- 상담 섹션: 전화·문자·메일 + 사무실 ---------- */
+.contact-direct{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}
+.contact-direct a{
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:11px 6px;border-radius:12px;text-align:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(155,197,61,.32);
+  color:#fff;font-size:.84rem;font-weight:800;letter-spacing:-.01em;
+  transition:background .22s,border-color .22s,transform .2s var(--ease);
+}
+.contact-direct a:hover{background:rgba(155,197,61,.2);border-color:var(--lime-lt);transform:translateY(-1px)}
+.contact-direct a span:last-child{font-size:.6rem;font-weight:600;color:#AEB9AA;letter-spacing:0;word-break:break-all}
+.contact-direct a span[aria-hidden]{font-size:.95rem;line-height:1.2}
+.contact-op{margin-top:22px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(155,197,61,.22)}
+.contact-op h3{font-size:.72rem;letter-spacing:.12em;color:#95A393;text-transform:uppercase;font-weight:800;margin:0 0 6px}
+.contact-op p{font-size:.8rem;color:#C5CEC2;margin:0;line-height:1.65}
+.contact-op p strong{color:#fff;font-weight:800}
+
+/* 모바일: 첫 화면에서 계산기 입력이 바로 보이도록 문구 압축 */
+@media (max-width:899px){
+  .hero-calc{padding-bottom:44px}
+  .hero-calc .hero-facts{display:none}
+  .calc-copy h1{font-size:clamp(1.28rem,5.4vw,1.62rem);line-height:1.32;margin-bottom:8px}
+  .calc-copy .hero-sub{font-size:.84rem;line-height:1.62}
+  .calc-copy .eyebrow{font-size:.62rem;margin-bottom:8px}
+  .calc-inner{gap:16px}
+}
