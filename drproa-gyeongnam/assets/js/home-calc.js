@@ -18,7 +18,7 @@
     C: { name: '상업시설 · 카페', method: '뷰티 폴리싱 · 컬러 마감' }
   };
 
-  var card = document.getElementById('homeCalc');
+  var card = document.getElementById('calc');
   if (!card) return;
 
   var input = document.getElementById('hcArea');
