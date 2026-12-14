@@ -24,6 +24,7 @@
 
 1. **메인 `index.html`** — 첫 화면이 곧 `40년 바닥 시공 비용 절감 계산기`(간이 계산기, `assets/js/home-calc.js`).
    상단 메뉴: 40년 계산기(#calc) · 바닥 진단기 · 장비·패드 SHOP · 공법·특허/인증(#certs) · 온라인 견적 문의(#contact).
+   첫 화면·공유 미리보기 사진은 `assets/img/site-wide.jpg`(손 없는 공장 바닥 전경, 1440×1080)입니다.
    이어서 40년 원가 비교 → 진단기 안내 → 핵심 경쟁력 4 → 5대 공법·단가표 → 시공 사례 → **특허·인증 4칸** → 상담.
    지사장 인사말·개인 사진 섹션은 두지 않습니다.
 2. **계산기 `calculator/index.html`** — Tailwind CDN + Chart.js, 단일 파일. 8년 주기 4회 보수 포함 40년 비교
@@ -51,7 +52,7 @@
 | 메인 간이 계산기 기준값 | `assets/js/home-calc.js` 의 `EPOXY_PER_M2` · `POLISH_PER_M2` · `TYPES` |
 | 계산기 절감 단가 | `calculator/index.html` 스크립트의 `SAVINGS_PER_M2` · 공법 단가 |
 | 인증서 이미지·문구 | `assets/img/cert-*.jpg` · `#certs` 안 `.cert-body` |
-| 장비·패드 SHOP 링크 | `index.html` 의 `muse.ai/s/sae-shop-...` (네비·계산기 카드·푸터) |
+| 장비·패드 SHOP 링크 | `index.html` 의 `https://www.drfloor.net/80` (네비·계산기 카드·푸터) |
 | 공법·단가표 | `#methods` 의 `<table class="price-table">` |
 | 상담 지역 목록 | `#contact` 안 `<ul class="chips">` |
 | 진단 단가·로직 | `diagnosis/index.html` 스크립트의 `FACILITIES` · `DAMAGE_SYMPTOMS` · 공법 데이터 |
