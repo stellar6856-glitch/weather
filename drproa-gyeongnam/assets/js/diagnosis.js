@@ -1,5 +1,5 @@
 /* =========================================================
-   닥터프로아 경남지사 — AI 바닥 상태 진단기 (1단계 무료 버전)
+   닥터프로아 경남지사 — 바닥 상태 체크 진단기 (1단계 자가진단)
    · 사진은 FileReader 로 브라우저 안에서만 미리보기 (서버 전송 없음)
    · 체크 기반 개략 진단 → 추천 공법·기준 단가·예상 예산·작업 일수
    ========================================================= */
@@ -218,7 +218,7 @@
     },
     parking: {
       code: 'P', name: '아파트·지하주차장', desc: '차량 통행·불연·미끄럼 안전',
-      note: '차량 통행과 전기차 화재 대응이 함께 요구되는 공간입니다. 불연 마감과 미끄럼 저항, 냄새·분진 민원까지 같이 봐야 합니다.',
+      note: '차량 통행과 화재 안전 대응이 요구되는 공간입니다. 불연성 마감과 미끄럼 저항, 소음·분진 관리를 함께 고려해야 합니다.',
       base: { standard: 1.0, premium: 1.5, light: 0.2, ceramic: 1.7 }
     },
     retail: {
@@ -227,8 +227,8 @@
       base: { standard: 0.6, premium: 2.0, light: 0.3, ceramic: 1.0 }
     },
     cleanroom: {
-      code: 'F', name: '식품·제약·클린룸', desc: '분진·세척·화학물질 대응',
-      note: '분진과 세척수, 화학물질에 견디고 이음새 없이 씻어낼 수 있어야 하는 공간입니다. 무기질 마감이 우선 검토됩니다.',
+      code: 'F', name: '식품·제약·클린룸', desc: '분진 억제·세척·관리 대응',
+      note: '분진 억제와 세척수 관리가 중요한 공간입니다. 이음새 없는 표면과 내화학성을 갖춘 무기질 마감이 우선 검토됩니다.',
       base: { standard: 0.4, premium: 1.0, light: 0.1, ceramic: 3.0 }
     }
   };
@@ -259,10 +259,10 @@
       care: '발수·발유 기능성 마감(닥터세라크리트) 또는 미끄럼 방지 사양을 적용합니다.'
     },
     {
-      id: 'fire', no: '05', title: '화재 안전·지하주차장 불연 기준', hint: '불연 마감 요구·전기차 화재 대비',
+      id: 'fire', no: '05', title: '불연성 무기질 마감·화재 대응', hint: '불연성 마감 요구·전기차 화재 시 유독가스 저감',
       w: { standard: 0.3, premium: 0.8, ceramic: 3.2, light: 0.1 },
-      cause: '에폭시·우레탄은 유기질 재료로 화재 시 연소하며 유독가스가 발생합니다. 지하주차장 전기차 화재 대응과 다중이용시설 기준 강화로 불연 마감 수요가 늘고 있습니다.',
-      care: '완전 불연·VOC 0 무기질 세라믹 또는 폴리싱 마감으로 바꿉니다.'
+      cause: '에폭시·우레탄은 유기질 코팅재로 화재 시 연소하며 유독가스 발생 우려가 있습니다. 지하주차장 화재 안전 기준 강화에 따라 불연성 무기질 마감 및 콘크리트 폴리싱 전환 수요가 늘고 있습니다.',
+      care: '불연성 무기질 세라믹 마감 또는 콘크리트 폴리싱 공법으로 전환해 화재 시 유독가스 위험을 낮춥니다.'
     },
     {
       id: 'forklift', no: '06', title: '지게차·중장비 자국·내구성 저하', hint: '바퀴 자국·스크래치가 계속 남음',
@@ -294,8 +294,8 @@
     ceramic: {
       key: 'ceramic', name: '세라믹·무기질 마감', en: 'Ceramic / Inorganic',
       price: [55000, 65000],
-      desc: '무기질 세라믹 마감으로 완전 불연·VOC 0·발수·발유 성능을 냅니다. 지하주차장 화재 기준과 식품·제약 위생 요구에 대응합니다.',
-      inc: ['무기질 세라믹', '완전 불연 · VOC 0', '발수·발유', '내화학·세척 대응']
+      desc: '무기질 세라믹 계열 마감으로 불연성 특성을 가지며 발수·발유 및 방오 성능을 제공합니다. 지하주차장 화재 안전 및 위생 관리가 필요한 시설에 적합합니다.',
+      inc: ['무기질 세라믹', '불연성 무기질 마감', '발수·발유 방오', '세척·관리 용이']
     }
   };
   var ORDER = ['standard', 'premium', 'ceramic', 'light'];
@@ -305,7 +305,7 @@
      ========================================================= */
   var state = {
     photo: null,           // {src, name, caption, tag, sample}
-    purpose: null,
+    purpose: 'factory',
     unit: 'm2',
     areaM2: 1000,
     symptoms: []
@@ -380,12 +380,16 @@
 
   function readFile(file) {
     if (!file) return;
-    if (!/^image\//.test(file.type)) {
-      showToast('이미지 파일(JPG·PNG 등)을 올려 주세요.');
+    if (/\.heic$/i.test(file.name) || /heic/i.test(file.type)) {
+      showToast('아이폰 HEIC 사진은 미리보기가 제한될 수 있습니다. JPG 또는 PNG로 변환해 주세요.');
       return;
     }
-    if (file.size > 25 * 1024 * 1024) {
-      showToast('25MB 이하 사진을 올려 주세요.');
+    if (!/^image\//.test(file.type)) {
+      showToast('이미지 파일(JPG·PNG·WebP)을 올려 주세요.');
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      showToast('15MB 이하의 사진을 올려 주세요. (10MB 이하 권장)');
       return;
     }
     var reader = new FileReader();
@@ -393,7 +397,7 @@
       setPhoto({
         src: e.target.result,
         name: file.name,
-        caption: '직접 올리신 현장 사진',
+        caption: '직접 올리신 현장 사진 (상담 참고용 · 서버 미전송)',
         tag: '현장 사진',
         sample: null
       });
@@ -508,7 +512,7 @@
   }
 
   function setArea(m2) {
-    state.areaM2 = Math.min(Math.max(Math.round(m2), 30), 200000);
+    state.areaM2 = Math.min(Math.max(Math.round(m2), 100), 20000);
     paintArea(); renderReport();
   }
 
@@ -516,7 +520,7 @@
     var raw = areaInput.value.replace(/[^\d.]/g, '');
     var v = parseFloat(raw);
     if (isNaN(v)) return;
-    state.areaM2 = Math.min(Math.max(state.unit === 'm2' ? v : v * PY, 30), 200000);
+    state.areaM2 = Math.min(Math.max(state.unit === 'm2' ? v : v * PY, 30), 20000);
     paintRange(); renderReport();
     conv.textContent = state.unit === 'm2'
       ? '약 ' + pyLabel() + ' · 1평 = 3.3058㎡'
@@ -601,8 +605,9 @@
 
     // 예산
     var lo = Math.round(state.areaM2 * primary.price[0] / 10000) * 10000;
-    var hiUnit = primary.price[1] > primary.price[0] ? primary.price[1] : primary.price[0] * 1.1;
-    var hi = Math.round(state.areaM2 * hiUnit / 10000) * 10000;
+    var hi = primary.price[1] > primary.price[0]
+      ? Math.round(state.areaM2 * primary.price[1] / 10000) * 10000
+      : lo;
 
     // 일수
     var dMin = Math.max(1, Math.ceil(state.areaM2 / 500));
@@ -628,9 +633,9 @@
   }
 
   function verdictText(r) {
-    if (r.level === 3) return '지금은 <strong>전면 시공을 권장</strong>하는 상태입니다. 손상이 넓어 부분 보수로는 재발 가능성이 높습니다.';
-    if (r.level === 2) return '지금은 <strong>보수를 권장</strong>하는 단계입니다. 방치하면 보수 범위가 넓어져 비용이 커집니다.';
-    return '지금은 <strong>경미한 상태</strong>입니다. 부분 보수나 표면 강화로 먼저 대응할 수 있습니다.';
+    if (r.level === 3) return '지금은 <strong>정밀 실측 및 전면 보수 검토</strong>를 권장하는 단계입니다. 손상 부위가 넓거나 반복 박리가 일어나는 경우 부분 땜질보다 바탕면 정리 후 전면 시공을 계획하는 편이 안전합니다.';
+    if (r.level === 2) return '지금은 <strong>보수 및 관리</strong>가 필요한 단계입니다. 방치하면 보수 범위가 넓어져 비용이 커질 수 있습니다.';
+    return '지금은 <strong>경미한 상태</strong>입니다. 부분 보수나 표면 강화 시공으로 먼저 대응할 수 있습니다.';
   }
 
   /* =========================================================
@@ -656,10 +661,10 @@
         + '<p>현장 사진을 올리면<br>이곳에 함께 표시됩니다</p></div></div>';
 
     var head = '<div class="dx-report-head">'
-      + '<span class="dx-free">1단계 무료 진단</span>'
-      + '<div class="dx-report-brand"><img src="../assets/img/logo-drfloor-ko.png" alt="닥터프로아 Dr.Floor"><span>DR.FLOOR AI DIAGNOSIS</span></div>'
-      + '<h3>닥터프로아 AI 바닥 상태 진단 리포트</h3>'
-      + '<p class="meta"><span>진단일 <b>' + today() + '</b></span><span>경남지사 · 체크 기반 개략 진단</span></p>'
+      + '<span class="dx-free">1단계 자가진단</span>'
+      + '<div class="dx-report-brand"><img src="../assets/img/logo-drfloor-ko.png" alt="닥터프로아 Dr.Floor"><span>DR.FLOOR CHECK DIAGNOSIS</span></div>'
+      + '<h3>닥터프로아 바닥 상태 자가진단 리포트</h3>'
+      + '<p class="meta"><span>진단일 <b>' + today() + '</b></span><span>경남지사 · 체크 기반 1단계 개략 진단</span></p>'
       + '</div>';
 
     if (!hasInput) {
@@ -726,16 +731,16 @@
     var budget = '<div class="dx-budget">'
       + '<p class="lbl">예상 개략 예산</p>'
       + '<p class="amt">약 ' + manWon(r.lo) + (r.hi > r.lo ? ' ~ ' + manWon(r.hi) : '') + '</p>'
-      + '<p class="basis">' + nf(state.areaM2) + '㎡ × ' + nf(r.primary.price[0]) + '원/㎡ 기준 · <b>부가세 별도</b> · 철거·균열 보수 등 별도 항목 제외<br>현장 여건(철거 범위·층수·장비 반입)에 따라 차이가 날 수 있습니다.</p>'
+      + '<p class="basis">' + nf(state.areaM2) + '㎡ × ' + nf(r.primary.price[0]) + (r.primary.price[1] > r.primary.price[0] ? '~' + nf(r.primary.price[1]) : '') + '원/㎡ 기준 · <b>부가세 별도</b> · 철거·균열 보수 등 별도 항목 제외<br>※ 본 예산은 1,000㎡ 기준 개략 산출액이며, 현장 여건(크랙 보수·기존 코팅 철거·바탕면 평삭·장비 진입로) 및 실측 면적에 따라 달라질 수 있습니다.</p>'
       + '</div>';
 
     var days = '<div class="dx-days">'
       + '<span class="ico"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3V7z" fill="currentColor"/></svg></span>'
       + '<div><b>예상 작업 기간 약 ' + (r.dMin === r.dMax ? r.dMin : r.dMin + '~' + r.dMax) + '일</b>'
-      + '<p>1일 300~500㎡ 시공 기준입니다. '
+      + '<p>1일 300~500㎡ 표준 연마 시공 기준이며, 기존 바닥 철거·크랙 보수 및 양생 여건에 따라 일정이 달라질 수 있습니다. '
       + (state.areaM2 >= 800
         ? '구획(존)별 순차 시공이 가능해 공장·창고 가동을 완전히 멈추지 않고 진행할 수 있습니다.'
-        : '하루 안에 구획 시공으로 마무리되는 규모입니다.')
+        : '소규모 구획 시공으로 빠르게 마무리되는 규모입니다.')
       + '</p></div></div>';
 
     var partialNote = r.partial
@@ -773,16 +778,16 @@
   function summaryText() {
     var r = compute();
     var lines = [];
-    lines.push('[닥터프로아 AI 바닥 상태 진단 리포트]');
+    lines.push('[닥터프로아 바닥 상태 자가진단 리포트]');
     lines.push('진단일: ' + today());
     lines.push('');
     lines.push('· 현장 용도: ' + (r.purpose ? r.purpose.name : '미선택'));
     lines.push('· 진단 면적: ' + nf(state.areaM2) + '㎡ (약 ' + pyLabel() + ')');
     lines.push('· 체크 증상: ' + (r.picked.length ? r.picked.map(function (s) { return s.title; }).join(', ') : '-'));
-    lines.push('· 사진: ' + (state.photo ? state.photo.tag + ' (' + state.photo.name + ')' : '미첨부'));
+    lines.push('· 사진: ' + (state.photo ? state.photo.tag + ' (' + state.photo.name + ')' : '미첨부 (증상 체크 기준)'));
     lines.push('');
     lines.push('[진단 요지]');
-    lines.push(r.level === 3 ? '· 위험도: 심각 — 전면 시공 권장' : r.level === 2 ? '· 위험도: 주의 — 보수 권장' : '· 위험도: 경미 — 부분 보수 우선 검토 가능');
+    lines.push(r.level === 3 ? '· 위험도: 심각 — 정밀 실측 및 전면 보수 검토 권장' : r.level === 2 ? '· 위험도: 주의 — 보수 및 관리 권장' : '· 위험도: 경미 — 부분 보수 또는 표면 강화 검토');
     if (r.purpose && r.purpose.note) lines.push('· ' + r.purpose.note);
     r.picked.forEach(function (s) {
       lines.push('· ' + s.title + ': ' + s.cause);
@@ -793,10 +798,10 @@
     lines.push('· 대안: ' + r.alt.name + ' — ' + nf(r.alt.price[0]) + (r.alt.price[1] > r.alt.price[0] ? '~' + nf(r.alt.price[1]) : '') + '원/㎡');
     r.addons.forEach(function (t) { lines.push('· 별도: ' + t); });
     lines.push('');
-    lines.push('[예상 개략 예산] 약 ' + manWon(r.lo) + (r.hi > r.lo ? ' ~ ' + manWon(r.hi) : '') + ' (부가세 별도)');
-    lines.push('[예상 작업 기간] 약 ' + (r.dMin === r.dMax ? r.dMin : r.dMin + '~' + r.dMax) + '일 (1일 300~500㎡ 기준)');
+    lines.push('[예상 개략 예산] 약 ' + manWon(r.lo) + (r.hi > r.lo ? ' ~ ' + manWon(r.hi) : '') + ' (부가세 별도, 철거·보수 별도)');
+    lines.push('[예상 작업 기간] 약 ' + (r.dMin === r.dMax ? r.dMin : r.dMin + '~' + r.dMax) + '일 (표준 연마 공정 기준)');
     lines.push('');
-    lines.push('※ 사진과 체크 항목으로 만든 1단계 개략 진단입니다. 정확한 공법·금액은 현장 실측 후 확정됩니다.');
+    lines.push('※ 사진은 상담 참고용이며, 증상 체크 항목 기준의 1단계 개략 자가진단입니다. 정확한 공법·금액은 현장 실측 후 본사 견적으로 확정됩니다.');
     lines.push('문의: 닥터프로아 경남지사 · 본사 ' + TEL + ' · ' + EMAIL);
     lines.push(PAGE_URL);
     return lines.join('\n');
