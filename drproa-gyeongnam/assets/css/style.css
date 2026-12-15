@@ -940,7 +940,6 @@ section[id],#quote-form,#top{scroll-margin-top:calc(var(--header-h) + 14px)}
 
 /* ---------- 특허·인증 4칸 보완 (2026-12-14) ---------- */
 .cert-tag--book{background:#E7F1F8;color:#0C5A78}
-.cert-shot--wide img{aspect-ratio:3/2.1}
 
 /* ---------- 상담 섹션: 전화·문자·메일 + 사무실 ---------- */
 .contact-direct{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 4px}

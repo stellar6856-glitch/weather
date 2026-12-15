@@ -38,7 +38,7 @@
 | --- | --- | --- |
 | 닥터P크리트 특허 (제10-2130492호) | `assets/img/cert-patent-pcrete.jpg` | `닥터P크리트 특허증` PDF |
 | 인쇄 시공방법 특허 (제10-1631228호) | `assets/img/cert-patent-print.jpg` | `특허_건물 내외 표면의 인쇄 시공방법` PDF |
-| ISO 9001·14001 (TQC.01.6254) | `assets/img/cert-iso-9001-14001.jpg` | `6254 - HK DR.FLOOR VN - ISO 9K, 14K` PDF 1쪽·7쪽 합성 |
+| ISO 9001·14001·45001 통합 인증 (TQC.01.6254 / 02.6254 / 07.6254) | `assets/img/cert-iso-9001-14001-45001.jpg` (1200×1600, 3:4) | `6254 - HK DR.FLOOR VN - ISO 9K, 14K, 14K` PDF 영문본 2쪽(9001)·8쪽(14001)·14쪽(45001) 합성 |
 | 『콘크리트 폴리싱 DF 공법』 272쪽 | `assets/img/cert-book-df.jpg` | `콘크리트 폴리싱 DF 공법_내지(최종)` PDF 앞표지 |
 
 ## 수정 가이드
